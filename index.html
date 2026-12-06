@@ -190,5 +190,25 @@ document.getElementById('msgA').innerHTML='<div class="card"><b>📋 HISTORIQUE 
   }
 }
 </script>
+<div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
+<p><b>🔍 Où veux-tu aller ?</b></p>
+<input id="depart" placeholder="Départ : ex Yeumbeul" style="padding:10px;border-radius:10px;border:1px solid #ccc;width:80%;margin:5px;">
+<br>
+<input id="arrivee" placeholder="Arrivée : ex Dakar" style="padding:10px;border-radius:10px;border:1px solid #ccc;width:80%;margin:5px;">
+<br>
+<button onclick="chercherPrix()" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;margin-top:10px;">Voir le prix</button>
+<p id="resultatPrix" style="font-weight:bold;margin-top:10px;"></p>
+</div>
+<script>
+function chercherPrix(){
+var d=document.getElementById('depart').value.toLowerCase();
+var a=document.getElementById('arrivee').value.toLowerCase();
+var prix="Prix à confirmer sur WhatsApp";
+if((d.includes('yeumbeul')&&a.includes('dakar'))||(d.includes('dakar')&&a.includes('yeumbeul'))){prix="Yeumbeul -> Dakar : 3000 F CFA";}
+if((d.includes('yeumbeul')&&a.includes('pikine'))||(d.includes('pikine')&&a.includes('yeumbeul'))){prix="Yeumbeul -> Pikine : 1500 F CFA";}
+if((d.includes('yeumbeul')&&a.includes('keur'))||(d.includes('keur')&&a.includes('yeumbeul'))){prix="Yeumbeul -> Keur Massar : 2000 F CFA";}
+document.getElementById('resultatPrix').innerText=prix;
+}
+</script>
 </body>
 </html>
