@@ -31,6 +31,37 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 <div class="sub"><b>Traçabilité totale : Aucune course sans chauffeur identifié</b></div>
 <div class="sub">Centrale WhatsApp : +221 77 471 30 94</div>
 </header>
+  <div style="background:white;color:black;padding:20px;margin:15px;border-radius:15px;text-align:left">
+<h2 style="text-align:center;margin:0">💰 Calculateur de Prix</h2>
+<p style="text-align:center">Minibus : prix par personne</p>
+
+<label>Départ :</label><br>
+<input id="dep" placeholder="Ex: Yeumbeul" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc"><br>
+
+<label>Destination :</label><br>
+<input id="dest" placeholder="Ex: Plateau" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc"><br>
+
+<label>Nombre de personnes :</label><br>
+<input id="nb" type="number" value="1" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc"><br>
+
+<label>Type :</label><br>
+<select id="type" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
+<option value="500">Minibus - 500 F / personne</option>
+<option value="1000">Taxi - 1000 F / personne</option>
+<option value="1500">Colis - 1500 F</option>
+</select><br>
+
+<button onclick="calc()" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:10px;font-weight:bold;margin-top:10px">CALCULER</button>
+<h3 id="res" style="text-align:center"></h3>
+</div>
+<script>
+function calc(){
+let n=document.getElementById('nb').value;
+let t=document.getElementById('type').value;
+let total=n*t;
+document.getElementById('res').innerHTML="Total : "+total+" F CFA";
+}
+</script>
 
 <div class="box">
 <h2>Bienvenue</h2>
