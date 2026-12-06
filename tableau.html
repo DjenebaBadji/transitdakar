@@ -1,22 +1,55 @@
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tableau de bord</title></head>
 <body style="font-family:Arial;background:#111;color:white;text-align:center;padding:20px;">
 <h2>📊 Tableau de bord - Taxi Yeumbeul</h2>
+
+<div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
+<h3>💰 Estimer un prix - TOUS LES LIEUX</h3>
+<p style="font-size:13px;">Départ :</p>
+<select id="dep" style="width:100%;padding:12px;margin:5px;border-radius:10px;"><option>Yeumbeul</option><option>Pikine</option><option>Dakar</option><option>Guédiawaye</option><option>Rufisque</option><option>Aéroport</option></select>
+<p style="font-size:13px;">Destination (tape n'importe quel lieu) :</p>
+<input id="destLibre" placeholder="Ex: Thiès, Mbour, Saint-Louis..." style="width:100%;padding:12px;margin:5px;border-radius:10px;border:1px solid #ccc;">
+<p style="font-size:13px;">Distance environ (en km) :</p>
+<input id="km" type="number" placeholder="Ex: 10, 25, 70..." style="width:100%;padding:12px;margin:5px;border-radius:10px;border:1px solid #ccc;">
+<select id="type" style="width:100%;padding:12px;margin:5px;border-radius:10px;"><option value="standard">🚕 Standard</option><option value="premiere">⭐ Première Classe</option><option value="minibus">🚌 Minibus - par personne</option></select>
+<button onclick="estimer()" style="background:#25D366;color:white;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;width:100%;">ESTIMER LE PRIX</button>
+<h1 id="prix" style="color:green;">---</h1>
+<p id="detail" style="font-size:14px;color:#555;"></p>
+<p style="font-size:12px;color:#888;">Calcul : 1000 F de base + 100 F par km. Première Classe = +3000 F</p>
+</div>
+
 <div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
 <p>🟢 Réservations aujourd'hui</p><h1 id="res">0</h1>
 <button onclick="ajouter('res',1)" style="background:#25D366;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+1 Course</button>
 </div>
+
 <div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
 <p>🚕 Chauffeurs disponibles</p><h1 id="chauf">0</h1>
-<button onclick="ajouter('chauf',1)" style="background:orange;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+1 Chauffeur</button>
+<button onclick="ajouter('chauf',1)" style="background:orange;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+1</button>
 <button onclick="ajouter('chauf',-1)" style="background:red;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">-1</button>
 </div>
+
 <div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
 <p>💰 Argent gagné aujourd'hui (F CFA)</p><h1 id="argent">0</h1>
 <button onclick="ajouter('argent',5000)" style="background:blue;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+5000 F</button>
+<button onclick="ajouter('argent',8000)" style="background:blue;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+8000 F</button>
 <button onclick="ajouter('argent',12000)" style="background:blue;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+12000 F</button>
 </div>
-<button onclick="resetTout()" style="background:grey;color:white;border:none;padding:10px 20px;border-radius:10px;margin-top:20px;">Remettre à zéro (nouveau jour)</button>
+
+<button onclick="resetTout()" style="background:grey;color:white;border:none;padding:10px 20px;border-radius:10px;margin-top:20px;">Remettre à zéro</button>
+
 <script>
+function estimer(){
+var dest=document.getElementById('destLibre').value || "Destination";
+var km=parseInt(document.getElementById('km').value||0);
+var t=document.getElementById('type').value;
+var final=0; var txt="";
+if(t=='minibus'){ final=1500; txt="🚌 Minibus vers "+dest+" - Prix par personne"; }
+else if(km<=0){ final=5000; txt="🚕 Mets le nombre de km pour un prix exact"; }
+else if(t=='standard'){ final=1000 + (km*100); txt="🚕 Standard vers "+dest+" - "+km+" km"; }
+else if(t=='premiere'){ final=1000 + (km*100) + 3000; txt="⭐ Première Classe vers "+dest+" - "+km+" km - Climatisation + Confort"; }
+document.getElementById('prix').innerText=final+" F CFA";
+document.getElementById('detail').innerText=txt;
+}
 function charger(){ ['res','chauf','argent'].forEach(function(k){ document.getElementById(k).innerText=localStorage.getItem(k)||0; }); }
 function ajouter(k,v){ var n=parseInt(localStorage.getItem(k)||0)+v; if(n<0)n=0; localStorage.setItem(k,n); document.getElementById(k).innerText=n; }
 function resetTout(){ localStorage.clear(); charger(); }
