@@ -101,10 +101,13 @@ let n=document.getElementById('nomC').value;
 let t=document.getElementById('telC').value;
 let p=document.getElementById('plaqueC').value;
 let v=document.getElementById('voitureC').value;
+  let s=document.getElementById('service').value;
+let cn=document.getElementById('cni').value;
+let pm=document.getElementById('permis').value;
 if(n==''||t==''||p==''){document.getElementById('msgC').innerText='Remplis nom, téléphone et plaque';return;}
 let code='CH-0'+Math.floor(100+Math.random()*900);
 document.getElementById('msgC').innerHTML='<div class="card"><b>✅ Inscrit !</b><br><span class="badge">'+code+'</span><br>Nom : '+n+'<br>Tél : '+t+'<br>Plaque : '+p+'<br>Voiture : '+v+'<br><br>Garde bien ton numéro '+code+', il ne change jamais.</div>';
-window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v),'_blank');
+window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v+' - Service: '+s+' - CNI: '+cn+' - Permis: '+pm),_blank');
 }
 function suivre(){
 let c=document.getElementById('codeS').value.toUpperCase().trim();
