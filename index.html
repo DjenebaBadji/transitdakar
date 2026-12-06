@@ -38,7 +38,7 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 <button class="yellow" onclick="show('chauffeur')">🚕 Devenir Chauffeur - Obtenir CH-xxx</button>
 <button class="green" onclick="show('suivi')">📦 Suivre ma course / Voir fiche chauffeur</button>
 <button class="white" onclick="show('nouvelle')">📝 Nouvelle Course - Créer une fiche</button>
-<button class="red" onclick="show('admin')">🔐 Historique Admin - Toi seul</button>
+<button class="red" onclick="openAdmin()">🔒 Historique Admin - Toi seul</button>
 <a href="https://wa.me/221774713094?text=Bonjour%20Transit%20Dakar%20Express%2C%20je%20veux%20une%20course" target="_blank"><button class="green">💬 WhatsApp Centrale - 77 471 30 94</button></a>
 </div>
 
@@ -128,8 +128,16 @@ window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVELLE COUR
 }
 function admin(){
 let p=document.getElementById('pass').value;
-if(p!='1234'){document.getElementById('msgA').innerText='Mot de passe faux';return;}
+if(p!='07062016'){document.getElementById('msgA').innerText='Mot de passe faux';return;}
 document.getElementById('msgA').innerHTML='<div class="card"><b>📋 HISTORIQUE COMPLET - ADMIN SEUL</b><br><br><table><tr><th>Course</th><th>Date</th><th>Chauffeur</th><th>Plaque</th></tr><tr><td>TAXE-2026-058</td><td>05 Déc 23h15</td><td>CH-001 Moussa Diallo</td><td>DK-1234-AA</td></tr><tr><td>TAXE-2026-059</td><td>06 Déc 10h05</td><td>CH-002 Ibrahima Ndiaye</td><td>DK-5678-CD</td></tr><tr><td>TAXE-2026-060</td><td>06 Déc 12h40</td><td>CH-003 Mamadou Diallo</td><td>DK-9012-EF</td></tr></table><br>Pour retrouver un chauffeur : cherche le numéro de course, tu as son nom, son téléphone, sa plaque et l’heure exacte. Il ne peut pas dire "ce n’est pas moi".</div>';
+}
+  function openAdmin(){
+  let code = prompt("Entrez le code Admin :");
+  if(code === "07062016"){
+    show('admin');
+  } else {
+    alert("Code incorrect ! Accès refusé.");
+  }
 }
 </script>
 </body>
