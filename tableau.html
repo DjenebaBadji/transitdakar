@@ -1,0 +1,25 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tableau de bord</title></head>
+<body style="font-family:Arial;background:#111;color:white;text-align:center;padding:20px;">
+<h2>📊 Tableau de bord - Taxi Yeumbeul</h2>
+<div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
+<p>🟢 Réservations aujourd'hui</p><h1 id="res">0</h1>
+<button onclick="ajouter('res',1)" style="background:#25D366;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+1 Course</button>
+</div>
+<div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
+<p>🚕 Chauffeurs disponibles</p><h1 id="chauf">0</h1>
+<button onclick="ajouter('chauf',1)" style="background:orange;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+1 Chauffeur</button>
+<button onclick="ajouter('chauf',-1)" style="background:red;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">-1</button>
+</div>
+<div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
+<p>💰 Argent gagné aujourd'hui (F CFA)</p><h1 id="argent">0</h1>
+<button onclick="ajouter('argent',5000)" style="background:blue;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+5000 F</button>
+<button onclick="ajouter('argent',12000)" style="background:blue;color:white;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;">+12000 F</button>
+</div>
+<button onclick="resetTout()" style="background:grey;color:white;border:none;padding:10px 20px;border-radius:10px;margin-top:20px;">Remettre à zéro (nouveau jour)</button>
+<script>
+function charger(){ ['res','chauf','argent'].forEach(function(k){ document.getElementById(k).innerText=localStorage.getItem(k)||0; }); }
+function ajouter(k,v){ var n=parseInt(localStorage.getItem(k)||0)+v; if(n<0)n=0; localStorage.setItem(k,n); document.getElementById(k).innerText=n; }
+function resetTout(){ localStorage.clear(); charger(); }
+charger();
+</script>
+</body></html>
