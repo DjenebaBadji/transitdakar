@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transit Dakar Express + Transit Taxe</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2;text-align:center}
+header{background:#0a1a4d;color:white;padding:25px 15px}
+h1{margin:0;font-size:24px}
+header p{font-size:13px;margin:5px 0}
+.box{background:white;margin:15px;padding:20px;border-radius:12px}
+button{padding:12px 15px;margin:5px;border:none;border-radius:20px;font-size:14px;font-weight:bold;cursor:pointer}
+.orange{background:#ff8c00;color:white}
+.white{background:white;color:black;border:1px solid #ccc}
+.green{background:#25D366;color:white}
+input{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>TRANSIT DAKAR EXPRESS<br>+ TRANSIT TAXE</h1>
+<p>Transit - Logistique - Taxi - Livraison - Dakar, Senegal</p>
+<p>WhatsApp : +221 77 471 30 94</p>
+</header>
+
+<div class="box">
+<h2>Transport Securise a Dakar</h2>
+<p>Chaque chauffeur est verifie. Chaque course est enregistree.<br>En cas de probleme, on sait exactement quel chauffeur a fait la course.</p>
+<button class="orange" onclick="show('chauffeur')">Devenir Chauffeur</button>
+<button class="white" onclick="show('suivi')">Suivre mon colis / ma course</button>
+<button class="white" onclick="show('admin')">Historique Admin</button>
+<br>
+<a href="https://wa.me/221774713094?text=Bonjour%20Transit%20Dakar%20Express" target="_blank"><button class="green">WhatsApp : 77 471 30 94</button></a>
+</div>
+
+<div class="box" id="chauffeur" style="display:none">
+<h2>Devenir Chauffeur</h2>
+<input id="nomC" placeholder="Ton nom complet">
+<input id="telC" placeholder="Ton numero">
+<button class="orange" onclick="alert('Merci ! On te contacte sur WhatsApp')">S'inscrire</button>
+</div>
+
+<div class="box" id="suivi">
+<h2>Suivre ma course</h2>
+<p>Entrez le numero de course. Ex : TAXE-2026-001 ou TDE-2026-001</p>
+<input id="codeS" placeholder="Ex : TDE-2026-001">
+<button class="orange" onclick="suivre()">Voir ma course</button>
+<p id="msgS"></p>
+</div>
+
+<div class="box" id="admin" style="display:none">
+<h2>Historique Admin</h2>
+<p>Historique des courses enregistrees.</p>
+</div>
+
+<script>
+function show(id){
+document.getElementById('chauffeur').style.display='none';
+document.getElementById('suivi').style.display='block';
+document.getElementById('admin').style.display='none';
+if(id!='suivi') document.getElementById(id).style.display='block';
+}
+function suivre(){
+let c=document.getElementById('codeS').value;
+if(c=='TDE-2026-001'||c=='TD2026-001') document.getElementById('msgS').innerText='Ton colis est a Rufisque';
+else if(c=='TDE-2026-002') document.getElementById('msgS').innerText='Ton colis est a Pikine';
+else if(c=='TDE-2026-003') document.getElementById('msgS').innerText='Ton colis est a Dakar';
+else document.getElementById('msgS').innerText='Numero inconnu, demande sur WhatsApp au 77 471 30 94';
+}
+</script>
+</body>
+</html>
