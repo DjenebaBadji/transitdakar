@@ -196,18 +196,19 @@ document.getElementById('msgA').innerHTML='<div class="card"><b>📋 HISTORIQUE 
 <br>
 <input id="arrivee" placeholder="Arrivée : ex Dakar" style="padding:10px;border-radius:10px;border:1px solid #ccc;width:80%;margin:5px;">
 <br>
-<button onclick="chercherPrix()" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;margin-top:10px;">Voir le prix</button>
+<button onclick="chercherPrix()" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;margin-top:10px;">Estimer le prix</button>
 <p id="resultatPrix" style="font-weight:bold;margin-top:10px;"></p>
 </div>
 <script>
 function chercherPrix(){
 var d=document.getElementById('depart').value.toLowerCase();
 var a=document.getElementById('arrivee').value.toLowerCase();
-var prix="Prix à confirmer sur WhatsApp";
-if((d.includes('yeumbeul')&&a.includes('dakar'))||(d.includes('dakar')&&a.includes('yeumbeul'))){prix="Yeumbeul -> Dakar : 3000 F CFA";}
-if((d.includes('yeumbeul')&&a.includes('pikine'))||(d.includes('pikine')&&a.includes('yeumbeul'))){prix="Yeumbeul -> Pikine : 1500 F CFA";}
-if((d.includes('yeumbeul')&&a.includes('keur'))||(d.includes('keur')&&a.includes('yeumbeul'))){prix="Yeumbeul -> Keur Massar : 2000 F CFA";}
-document.getElementById('resultatPrix').innerText=prix;
+var distances={'dakar':18,'pikine':6,'keur massar':9,'rufisque':18,'bargny':22,'diamniadio':30,'thies':70,'mbour':80,'kaolack':190,'saint louis':270,'saint-louis':270,'ziguinchor':450,'touba':180,'diourbel':150,'louga':200,'fatick':160,'kolda':550};
+var dist=0;
+for(var ville in distances){ if(d.includes(ville)||a.includes(ville)){ dist=distances[ville]; } }
+if(dist==0){ dist=40; }
+var prix=Math.round((1500+dist*80)/500)*500;
+document.getElementById('resultatPrix').innerText="Prix estimé : "+prix+" F CFA (à confirmer sur WhatsApp) - Environ "+dist+" km";
 }
 </script>
 </body>
