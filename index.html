@@ -33,6 +33,17 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 <button id="btnDispo" onclick="if(this.innerText.includes('disponible')){this.innerText='🔴 Je ne suis pas disponible'; this.style.background='#ef4444';}else{this.innerText='🟢 Je suis disponible'; this.style.background='#22c55e';}" style="background:#22c55e;color:white;padding:12px 20px;border:none;border-radius:20px;font-weight:bold;font-size:16px;">🟢 Je suis disponible</button>
 <p style="font-size:13px;color:#666;margin-top:5px;">Chauffeur : clique pour dire si tu es libre</p>
 </div>
+  <div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
+<p><b>⭐ Note ton chauffeur :</b></p>
+<div style="font-size:32px;">
+<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 1 étoile ⭐'" style="cursor:pointer;">⭐</span>
+<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 2 étoiles ⭐⭐'" style="cursor:pointer;">⭐</span>
+<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 3 étoiles ⭐⭐⭐'" style="cursor:pointer;">⭐</span>
+<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 4 étoiles ⭐⭐⭐⭐'" style="cursor:pointer;">⭐</span>
+<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 5 étoiles ⭐⭐⭐⭐⭐ Super chauffeur !'" style="cursor:pointer;">⭐</span>
+</div>
+<p id="texteEtoiles" style="font-size:14px;color:#666;">Clique sur une étoile</p>
+</div>
 <div class="sub">Centrale WhatsApp : +221 77 471 30 94</div>
 </header>
   <div style="background:white;color:black;padding:20px;margin:15px;border-radius:15px;text-align:left">
