@@ -29,8 +29,25 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 <h1>🚕 TRANSIT DAKAR EXPRESS<br>+ TRANSIT TAXE</h1>
 <div class="sub">Dakar - Pikine - Rufisque - Yeumbeul</div>
 <div class="sub"><b>Traçabilité totale : Aucune course sans chauffeur identifié</b></div>
-  <div style="text-align:center; margin-top:15px;">
-<button id="btnDispo" onclick="if(this.innerText.includes('disponible')){this.innerText='🔴 Je ne suis pas disponible'; this.style.background='#ef4444';}else{this.innerText='🟢 Je suis disponible'; this.style.background='#22c55e';}" style="background:#22c55e;color:white;padding:12px 20px;border:none;border-radius:20px;font-weight:bold;font-size:16px;">🟢 Je suis disponible</button>
+<div style="text-align:center; margin-top:15px;">
+<!-- 3 IMAGES SERVICES -->
+<div style="display:flex; gap:10px; padding:10px; text-align:center;">
+  <div style="flex:1; background:white; border-radius:12px; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800" style="width:100%; height:130px; object-fit:cover;">
+    <div style="padding:10px;"><b>🚗 Voiture Privée</b><br><b style="color:#2563eb;">25.000 F</b><br><span style="font-size:13px;">Confort, climatisé</span></div>
+  </div>
+  <div style="flex:1; background:white; border-radius:12px; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800" style="width:100%; height:130px; object-fit:cover;">
+    <div style="padding:10px;"><b>🚌 Mini-Bus</b><br><b style="color:#2563eb;">3.000 F</b><br><span style="font-size:13px;">Par personne</span></div>
+  </div>
+  <div style="flex:1; background:white; border-radius:12px; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800" style="width:100%; height:130px; object-fit:cover;">
+    <div style="padding:10px;"><b>📦 Colis</b><br><b style="color:#2563eb;">3.000 F</b><br><span style="font-size:13px;">Rapide et sécurisé</span></div>
+  </div>
+</div>
+<!-- FIN IMAGES -->
+  
+  <button id="btnDispo" onclick="if(this.innerText.includes('disponible')){this.innerText='🔴 Je ne suis pas disponible'; this.style.background='#ef4444';}else{this.innerText='🟢 Je suis disponible'; this.style.background='#22c55e';}" style="background:#22c55e;color:white;padding:12px 20px;border:none;border-radius:20px;font-weight:bold;font-size:16px;">🟢 Je suis disponible</button>
 <p style="font-size:13px;color:#666;margin-top:5px;">Chauffeur : clique pour dire si tu es libre</p>
 </div>
   <div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
