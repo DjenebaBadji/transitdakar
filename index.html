@@ -63,42 +63,57 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 </div>
 <div class="sub">Centrale WhatsApp : +221 77 471 30 94</div>
 </header>
-  <div style="background:white;color:black;padding:20px;margin:15px;border-radius:15px;text-align:left">
-<h2 style="text-align:center;margin:0">💰 Calculateur de Prix</h2>
-<p style="text-align:center">Minibus : prix par personne</p>
-
-<label>Départ :</label><br>
-<select id="dep" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;">
-<option>Yeumbeul</option><option>Pikine</option><option>Guédiawaye</option><option>Parcelles Assainies</option><option>Dakar Plateau</option><option>Médina</option><option>Grand Dakar</option><option>Almadies</option><option>Mermoz</option><option>Sacré-Cœur</option><option>Ouakam</option><option>Yoff</option><option>Hann</option><option>Grand Yoff</option><option>Patte d'Oie</option><option>Cambérène</option><option>Keur Massar</option><option>Rufisque</option><option>Diamniadio</option><option>Aéroport</option><option>Thiès</option><option>Mbour</option><option>Saint-Louis</option><option>Louga</option><option>Diourbel</option><option>Touba</option><option>Fatick</option><option>Kaolack</option><option>Kaffrine</option><option>Tambacounda</option><option>Kédougou</option><option>Kolda</option><option>Sédhiou</option><option>Ziguinchor</option><option>Matam</option>
-</select>
-
-<label>Destination :</label><br>
-<select id="dest" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;">
-<option>Dakar Plateau</option><option>Yeumbeul</option><option>Pikine</option><option>Guédiawaye</option><option>Parcelles Assainies</option><option>Médina</option><option>Grand Dakar</option><option>Almadies</option><option>Mermoz</option><option>Sacré-Cœur</option><option>Ouakam</option><option>Yoff</option><option>Hann</option><option>Grand Yoff</option><option>Patte d'Oie</option><option>Cambérène</option><option>Keur Massar</option><option>Rufisque</option><option>Diamniadio</option><option>Aéroport</option><option>Thiès</option><option>Mbour</option><option>Saint-Louis</option><option>Louga</option><option>Diourbel</option><option>Touba</option><option>Fatick</option><option>Kaolack</option><option>Kaffrine</option><option>Tambacounda</option><option>Kédougou</option><option>Kolda</option><option>Sédhiou</option><option>Ziguinchor</option><option>Matam</option>
-</select>
-
-<label>Nombre de personnes :</label><br>
-<input id="nb" type="number" value="1" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc"><br>
-
-<label>Type :</label><br>
-<select id="type" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<option value="2000">Minibus - 2000 F / personne</option>
-<option value="5000">Taxi - 5000 F / personne</option>
-<option value="3000">Colis - 3000 F</option>
-</select><br>
-
-<button onclick="calc()" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:10px;font-weight:bold;margin-top:10px">CALCULER</button>
-<h3 id="res" style="text-align:center"></h3>
+<!-- CALCULATEUR DE PRIX - TOUTES LOCALITES -->
+<div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;text-align:center;">
+<h3>💰 Calculateur de Prix</h3>
+<p>Départ :</p>
+<select id="dep2" style="width:100%;padding:12px;border-radius:10px;"></select>
+<p>Destination :</p>
+<select id="dest2" style="width:100%;padding:12px;border-radius:10px;"></select>
+<p>Nombre de personnes :</p>
+<input id="nb2" type="number" value="1" min="1" style="width:100%;padding:12px;border-radius:10px;">
+<p>Type :</p>
+<select id="type2" style="width:100%;padding:12px;border-radius:10px;">
+<option value="standard">🚕 Standard - 1000F + 200F / km</option>
+<option value="prive">🚗 Voiture Privée - 5000F + 200F / km</option>
+<option value="premiere">⭐ Première Classe - 5000F + 200F / km</option>
+<option value="minibus">🚌 Mini-Bus - 500F + 50F / km / personne</option>
+<option value="colis">📦 Colis - 1000F + 40F / km</option>
+</select><br><br>
+<button onclick="estimer2()" style="background:#facc15;border:none;padding:15px;width:100%;border-radius:10px;font-weight:bold;">CALCULER</button>
+<h2 id="prix2" style="color:green;">---</h2>
+<p id="detail2"></p>
+<p style="font-size:12px;color:#888;">Standard = 1000F + 200F/km | Privée = 5000F + 200F/km | Mini-Bus = 500F + 50F/km / pers | Colis = 1000F + 40F/km</p>
 </div>
 <script>
-function calc(){
-let n=document.getElementById('nb').value;
-let t=document.getElementById('type').value;
-let total=n*t;
-document.getElementById('res').innerHTML="Total : "+total+" F CFA";
+var lieux2 = {
+"Dakar Plateau":[14.67,-17.44],"Almadies":[14.74,-17.52],"Mermoz":[14.71,-17.47],"Ouakam":[14.72,-17.49],"Yoff":[14.76,-17.47],"Hann":[14.72,-17.43],"Pikine":[14.76,-17.39],"Guédiawaye":[14.78,-17.39],"Yeumbeul":[14.77,-17.37],"Keur Massar":[14.79,-17.33],"Rufisque":[14.71,-17.27],"Bargny":[14.69,-17.23],"Diamniadio":[14.71,-17.20],"Sangalkam":[14.78,-17.22],"Sébikotane":[14.74,-17.13],"Parcelles Assainies":[14.77,-17.41],"Médina":[14.67,-17.45],"Grand Dakar":[14.69,-17.44],"Fass":[14.68,-17.44],
+"Thiès":[14.79,-16.92],"Tivaouane":[14.95,-16.62],"Mékhé":[15.11,-16.63],"Mbour":[14.41,-16.96],"Saly":[14.43,-17.00],"Joal":[14.16,-16.62],
+"Saint-Louis":[16.02,-16.49],"Louga":[15.61,-16.22],"Diourbel":[14.65,-16.23],"Fatick":[14.33,-16.41],"Kaolack":[14.15,-16.07],"Kolda":[12.88,-14.94],"Ziguinchor":[12.58,-16.27],"Tambacounda":[13.77,-13.66],"Kédougou":[12.55,-12.17],"Sédhiou":[12.70,-15.55],"Matam":[15.65,-13.25],"Kaffrine":[14.10,-15.54]
+};
+var dep2=document.getElementById('dep2'), dest2=document.getElementById('dest2');
+for(var v in lieux2){ dep2.innerHTML+='<option>'+v+'</option>'; dest2.innerHTML+='<option>'+v+'</option>'; }
+dep2.value="Yeumbeul"; dest2.value="Dakar Plateau";
+function distanceKm2(a,b){
+  var R=6371, dLat=(b[0]-a[0])*Math.PI/180, dLon=(b[1]-a[1])*Math.PI/180;
+  var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)));
+}
+function estimer2(){
+  var d=dep2.value, a=dest2.value, nb=parseInt(document.getElementById('nb2').value||1);
+  var t=document.getElementById('type2').value;
+  var km = (d==a) ? 3 : distanceKm2(lieux2[d], lieux2[a]);
+  var prix=0, txt="";
+  if(t=='minibus'){ prix=(500+(km*50))*nb; txt="🚌 Mini-Bus - "+d+" → "+a+" - "+km+" km - "+nb+" personne(s)"; }
+  else if(t=='colis'){ prix=1000+(km*40); txt="📦 Colis - "+d+" → "+a+" - "+km+" km"; }
+  else if(t=='prive'){ prix=5000+(km*200); txt="🚗 Voiture Privée - "+d+" → "+a+" - "+km+" km"; }
+  else if(t=='premiere'){ prix=5000+(km*200); txt="⭐ Première Classe - "+d+" → "+a+" - "+km+" km"; }
+  else { prix=1000+(km*200); txt="🚕 Standard - "+d+" → "+a+" - "+km+" km"; }
+  document.getElementById('prix2').innerText=prix.toLocaleString('fr-FR')+" F CFA";
+  document.getElementById('detail2').innerText=txt;
 }
 </script>
-
+<!-- FIN CALCULATEUR -->
 <div class="box">
 <h2>Bienvenue</h2>
 <p>Colis, courses et taxi rapide et sécurisé à Dakar</p>
