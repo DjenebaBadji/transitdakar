@@ -14,7 +14,7 @@
 <button onclick="estimer()" style="background:#25D366;color:white;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;width:100%;">ESTIMER LE PRIX</button>
 <h1 id="prix" style="color:green;">---</h1>
 <p id="detail" style="font-size:14px;color:#555;"></p>
-<p style="font-size:12px;color:#888;">Calcul : 1000 F de base + 100 F par km. Première Classe = +3000 F</p>
+Calcul : Privée = 5000 F + 350 F / km | Mini-Bus = 500 F + 50 F / km / personne | Colis = 1000 F + 40 F / km
 </div>
 
 <div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
@@ -43,11 +43,11 @@ var dest=document.getElementById('destLibre').value || "Destination";
 var km=parseInt(document.getElementById('km').value||0);
 var t=document.getElementById('type').value;
 var final=0; var txt="";
-if(t=='minibus'){ final=1500; txt="🚌 Minibus vers "+dest+" - Prix par personne"; }
-else if(km<=0){ final=5000; txt="🚕 Mets le nombre de km pour un prix exact"; }
-else if(t=='standard'){ final=1000 + (km*100); txt="🚕 Standard vers "+dest+" - "+km+" km"; }
-else if(t=='premiere'){ final=1000 + (km*100) + 3000; txt="⭐ Première Classe vers "+dest+" - "+km+" km - Climatisation + Confort"; }
-document.getElementById('prix').innerText=final+" F CFA";
+if(t=='minibus'){ final=500 + (km*50); txt="🚌 Mini-Bus vers "+dest+" - "+km+" km - Prix par personne"; }
+else if(km<=0){ final=5000; txt="⚠️ Mets le nombre de km pour un prix exact"; }
+else if(t=='standard'){ final=5000 + (km*350); txt="🚗 Voiture Privée vers "+dest+" - "+km+" km"; }
+else if(t=='premiere'){ final=1000 + (km*40); txt="📦 Colis vers "+dest+" - "+km+" km"; }
+  kdocument.getElementById('prix').innerText=final+" F CFA";
 document.getElementById('detail').innerText=txt;
 }
 function charger(){ ['res','chauf','argent'].forEach(function(k){ document.getElementById(k).innerText=localStorage.getItem(k)||0; }); }
