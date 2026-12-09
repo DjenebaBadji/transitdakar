@@ -5,10 +5,63 @@
 <div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;">
 <h3>💰 Estimer un prix - TOUS LES LIEUX</h3>
 <p style="font-size:13px;">Départ :</p>
-<select id="dep" style="width:100%;padding:12px;margin:5px;border-radius:10px;"><option>Yeumbeul</option><option>Pikine</option><option>Dakar</option><option>Guédiawaye</option><option>Rufisque</option><option>Aéroport</option></select>
-<p style="font-size:13px;">Destination (tape n'importe quel lieu) :</p>
-<input id="destLibre" placeholder="Ex: Thiès, Mbour, Saint-Louis..." style="width:100%;padding:12px;margin:5px;border-radius:10px;border:1px solid #ccc;">
-<p style="font-size:13px;">Distance environ (en km) :</p>
+<label>Départ :</label>
+<select id="dep" style="width:100%; padding:12px; border-radius:12px;">
+<option>Dakar Plateau</option>
+<option>Almadies</option>
+<option>Mermoz</option>
+<option>Oukam</option>
+<option>Yoff</option>
+<option>Hann</option>
+<option>Pikine</option>
+<option>Guédiawaye</option>
+<option>Yeumbeul</option>
+<option>Keur Massar</option>
+<option>Rufisque</option>
+<option>Bargny</option>
+<option>Diamniadio</option>
+<option>Sangalkam</option>
+<option>Sébikotane</option>
+<option>Thiès</option>
+<option>Mbour</option>
+<option>Saint-Louis</option>
+<option>Kaolack</option>
+<option>Ziguinchor</option>
+<option>Louga</option>
+<option>Diourbel</option>
+<option>Fatick</option>
+<option>Kolda</option>
+<option>Tambacounda</option>
+</select>
+<br><br>
+<label>Arrivée :</label>
+<select id="dest" style="width:100%; padding:12px; border-radius:12px;">
+<option>Thiès</option>
+<option>Dakar Plateau</option>
+<option>Almadies</option>
+<option>Mermoz</option>
+<option>Oukam</option>
+<option>Yoff</option>
+<option>Hann</option>
+<option>Pikine</option>
+<option>Guédiawaye</option>
+<option>Yeumbeul</option>
+<option>Keur Massar</option>
+<option>Rufisque</option>
+<option>Bargny</option>
+<option>Diamniadio</option>
+<option>Sangalkam</option>
+<option>Sébikotane</option>
+<option>Mbour</option>
+<option>Saint-Louis</option>
+<option>Kaolack</option>
+<option>Ziguinchor</option>
+<option>Louga</option>
+<option>Diourbel</option>
+<option>Fatick</option>
+<option>Kolda</option>
+<option>Tambacounda</option>
+</select><p style="font-size:13px;">Distance environ (en km) :</p>
 <input id="km" type="number" placeholder="Ex: 10, 25, 70..." style="width:100%;padding:12px;margin:5px;border-radius:10px;border:1px solid #ccc;">
 <select id="type" style="width:100%;padding:12px;margin:5px;border-radius:10px;"><option value="standard">🚕 Standard</option><option value="premiere">⭐ Première Classe</option><option value="minibus">🚌 Minibus - par personne</option></select>
 <button onclick="estimer()" style="background:#25D366;color:white;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;width:100%;">ESTIMER LE PRIX</button>
