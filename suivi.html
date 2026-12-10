@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suivre mon colis - Transit Dakar Express</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f2f6ff;color:#222}
+header{background:#0a4db3;color:white;padding:20px;text-align:center}
+header a{color:white;text-decoration:none}
+.box{max-width:800px;margin:20px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+input{width:70%;padding:12px;border:2px solid #0a4db3;border-radius:8px;font-size:16px}
+button{padding:12px 18px;background:#0a4db3;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+#map{height:380px;border-radius:12px;margin-top:15px}
+.status{margin-top:15px;padding:15px;background:#eaf2ff;border-left:5px solid #0a4db3;border-radius:8px}
+.badge{display:inline-block;background:#ff9900;color:white;padding:5px 12px;border-radius:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>🚢 TRANSIT DAKAR EXPRESS</h1>
+<p>Suivez votre colis en direct sur la carte</p>
+<a href="index.html">← Retour à l'accueil</a>
+</header>
+
+<div class="box">
+<h2>🔍 Entrez votre numéro de colis</h2>
+<p>Exemple : TD2026-001 ou TD2026-002</p>
+<input id="code" placeholder="Ex: TD2026-001">
+<button onclick="suivre()">Suivre</button>
+
+<div id="resultat" style="display:none">
+<div class="status">
+<h3 id="titre">Colis TD2026-001</h3>
+<p><span class="badge" id="statut">Au Port de Dakar</span></p>
+<p id="detail">Votre colis est arrivé au Port de Dakar. Il est en attente de dédouanement.</p>
+<p><b>📞 Pour récupérer :</b> Appelez sur WhatsApp au 77 471 30 94</p>
+</div>
+<div id="map"></div>
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Nos 4 lieux à Dakar
+const lieux = {
+  port: {nom:"Port de Dakar", lat:14.6700, lng:-17.4300, statut:"Au Port de Dakar", detail:"Votre colis est arrivé au Port de Dakar. Il est en attente de dédouanement."},
+  aeroport: {nom:"Aéroport de Dakar", lat:14.7400, lng:-17.4900, statut:"À l'Aéroport", detail:"Votre colis est arrivé à l'Aéroport de Dakar."},
+  douane: {nom:"Douane / Entrepôt", lat:14.7100, lng:-17.4500, statut:"Au dédouanement", detail:"Votre colis est au dédouanement. On s'occupe des papiers."},
+  livraison: {nom:"Prêt - Livraison à Rufisque", lat:14.7200, lng:-17.2700, statut:"Prêt à récupérer", detail:"Bonne nouvelle ! Votre colis est prêt. Vous pouvez venir le récupérer à Rufisque ou on vous livre."},
+  route: {nom:"En route", lat:14.5000, lng:-17.3000, statut:"En route", detail:"Votre colis est en route vers Dakar. Il arrive bientôt."}
+};
+
+// Exemples pour tester - après tu changeras dans tableau.html
+const colis = {
+  "TD2026-001": "port",
+  "TD2026-002": "aeroport",
+  "TD2026-003": "douane",
+  "TD2026-004": "livraison",
+  "TD2026-005": "route"
+};
+
+let map = null;
+let marker = null;
+
+function suivre(){
+  let code = document.getElementById("code").value.trim().toUpperCase();
+  if(!code){ alert("Tapez votre numéro de colis"); return; }
+  if(!colis[code]){ alert("Colis non trouvé. Essayez TD2026-001"); return; }
+
+  let cle = colis[code];
+  let lieu = lieux[cle];
+
+  document.getElementById("resultat").style.display="block";
+  document.getElementById("titre").innerText = "Colis " + code + " - " + lieu.nom;
+  document.getElementById("statut").innerText = lieu.statut;
+  document.getElementById("detail").innerText = lieu.detail;
+
+  // On crée la carte une seule fois
+  if(!map){
+    map = L.map('map').setView([lieu.lat, lieu.lng], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  } else {
+    map.setView([lieu.lat, lieu.lng], 12);
+    if(marker) map.removeLayer(marker);
+  }
+  marker = L.marker([lieu.lat, lieu.lng]).addTo(map)
+    .bindPopup("<b>"+lieu.nom+"</b><br>"+lieu.statut).openPopup();
+
+  // On ajoute les 4 points fixes pour que le client voit tout
+  L.marker([14.6700,-17.4300]).addTo(map).bindPopup("Port de Dakar");
+  L.marker([14.7400,-17.4900]).addTo(map).bindPopup("Aéroport");
+  L.marker([14.7100,-17.4500]).addTo(map).bindPopup("Douane / Entrepôt");
+  L.marker([14.7200,-17.2700]).addTo(map).bindPopup("Rufisque - Livraison");
+}
+</script>
+</body>
+</html>
