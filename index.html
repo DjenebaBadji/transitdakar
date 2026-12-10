@@ -64,7 +64,7 @@ input{width:100%;padding:12px;border:2px solid #dbe6ff;border-radius:10px;font-s
 <option value="3000">Mini-Bus - 3.000 FCFA</option>
 <option value="8500">Colis 2kg - 8.500 FCFA</option>
 </select>
-<p>70 km &nbsp;|&nbsp; 24h &nbsp;|&nbsp; 10 kg</p>
+<span id="km">70 km</span>
 <div class="prix">Frais de transport total<br><b><span id="prix">25 000</span> FCFA</b> ✅ TTC<br><small>Base 18 000 F + Taxe & Assurance 3 500 F + Livraison 3 500 F</small></div>
 <a class="btn btn-bleu" href="https://wa.me/221774713094">Réserver cet envoi →</a>
 </div>
@@ -95,8 +95,22 @@ input{width:100%;padding:12px;border:2px solid #dbe6ff;border-radius:10px;font-s
 
 <script>
 function calculerPrix(){
-  var prix = document.getElementById("service").value;
-  document.getElementById("prix").innerText = Number(prix).toLocaleString('fr-FR');
+  var dep = document.getElementById('depart').value;
+  var arr = document.getElementById('arrivee').value;
+  var sel = document.getElementById('service');
+  var service = sel.options[sel.selectedIndex].text;
+  var places = parseInt(document.getElementById('places').value) || 1;
+  var kmVilles = {"Dakar - Plateau":0,"Dakar - Almadies":15,"Dakar - AIBD":45,"Pikine":12,"Guédiawaye":15,"Rufisque":25,"Bargny":30,"Thiès":70,"Tivaouane":90,"Mbour":80,"Saly":85,"Joal-Fadiouth":100,"Saint-Louis":270,"Louga":200,"Diourbel":150,"Bambey":120,"Kaolack":190,"Fatick":155,"Kaffrine":240,"Ziguinchor":450,"Kolda":500,"Sédhiou":420,"Tambacounda":460,"Kédougou":650,"Matam":520,"Podor":380,"Kanel":450,"Touba":190,"Thiès - Centre-ville":70};
+  var dist = Math.abs((kmVilles[dep]||0)-(kmVilles[arr]||0));
+  if(dist<10) dist=10;
+  var prix=0;
+  if(service.includes("Voiture")) prix=dist*400;
+  else if(service.includes("Mini")) prix=dist*25*places;
+  else if(service.includes("Colis")) prix=dist*50;
+  else prix=dist*400;
+  document.getElementById('prix').textContent = prix.toLocaleString('fr-FR') + " FCFA";
+  var kmEl=document.getElementById('km');
+  if(kmEl) kmEl.textContent=dist+" km";
 }
 </script>
 </body>
