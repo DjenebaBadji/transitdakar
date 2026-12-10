@@ -1,87 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin - Teranga Transport</title>
-<style>
-body{font-family:Arial;background:#f2f2f2;padding:15px}
-.box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:12px}
-h2{text-align:center;color:#0a7a42}
-.card{border:1px solid #ddd;padding:12px;border-radius:10px;margin-top:12px}
-.card b{font-size:18px}
-.vert{color:green}.rouge{color:red}
-input{width:100%;padding:10px;margin-top:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px}
-.btn-rouge{background:#e53935;color:white;width:100%}
-.btn-vert{background:#0a7a42;color:white;width:100%}
-a{color:#0a7a42}
-</style>
-</head>
-<body>
-<div class="box">
-<h2>👑 ADMIN - Teranga Transport</h2>
-<p style="text-align:center"><a href="index.html">Client</a> | <a href="chauffeur.html">Chauffeur</a></p>
-
-<h3>📋 Tous les Chauffeurs</h3>
-<div id="liste">Chargement...</div>
-
-<h3>🚨 Signaler un problème</h3>
-<input id="matriculeProbleme" placeholder="Matricule ex: CH-001">
-<input id="texteProbleme" placeholder="Problème ex: Retard 30 min à Thiès">
-<button class="btn-rouge" onclick="signaler()">SIGNALER PROBLÈME</button>
-
-<button class="btn-vert" onclick="location.reload()">🔄 ACTUALISER</button>
-</div>
-
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Teranga</title>
+<style>body{font-family:Arial;background:#f2f2f2;padding:15px}.box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:12px}h2{text-align:center;color:#0a7a42}.card{border:1px solid #ddd;padding:12px;border-radius:10px;margin-top:12px}button{width:100%;padding:12px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold;margin-top:10px}</style></head>
+<body><div class="box"><h2>👑 ADMIN - Teranga</h2><p style="text-align:center"><a href="index.html">Client</a> | <a href="chauffeur.html">Chauffeur</a></p>
+<div id="liste">Chargement...</div><button onclick="charger()">🔄 ACTUALISER</button></div>
 <script>
-function afficher(){
-  var chauffeurs = JSON.parse(localStorage.getItem('chauffeurs') || '[]');
-  var div = document.getElementById('liste');
-  if(chauffeurs.length===0){
-    div.innerHTML = "Aucun chauffeur inscrit pour le moment.<br><br>⚠️ Sur le même téléphone, inscris-toi d'abord sur chauffeur.html pour tester.";
-    return;
-  }
-  var html = "";
-  for(var i=0;i<chauffeurs.length;i++){
-    var c = chauffeurs[i];
-    var statut = c.dispo ? '<span class="vert">🟢 DISPONIBLE</span>' : '<span class="rouge">🔴 NON DISPONIBLE</span>';
-    var inf = c.infractions ? c.infractions.length : 0;
-    html += '<div class="card">'
-      + '<b>'+c.matricule+' - '+c.nom+'</b><br>'
-      + '📞 '+c.tel+'<br>'
-      + '🚗 '+c.voiture+' | Plaque: '+c.plaque+'<br>'
-      + 'Service: '+c.service+'<br>'
-      + statut + ' | Voyages: '+(c.voyages||0)+' | ⚠️ Infractions: '+inf+'<br>';
-    if(c.infractions){
-      for(var j=0;j<c.infractions.length;j++){
-        html += '❌ '+c.infractions[j]+'<br>';
-      }
-    }
-    html += '</div>';
-  }
-  div.innerHTML = html;
+var URL_SHEET="https://script.google.com/macros/s/AKfycbzoLFh807wpfhPOAb7XGRweo1kQf0sjxKXrLPCiMqVfVbYsCfR30zFXZKPF5zjmnGOA/exec";
+function charger(){
+  document.getElementById('liste').innerText="Chargement...";
+  fetch(URL_SHEET).then(r=>r.json()).then(rows=>{
+    if(rows.length<=1){document.getElementById('liste').innerHTML="Aucun chauffeur pour le moment.";return;}
+    var html="";
+    for(var i=1;i<rows.length;i++){var c=rows[i]; html+='<div class="card"><b>'+c[0]+' - '+c[1]+'</b><br>📞 '+c[2]+'<br>🚗 '+c[4]+' | Plaque: '+c[3]+'<br>Service: '+c[5]+'<br>Dispo: '+c[6]+'<br>⚠️ '+c[7]+'</div>';}
+    document.getElementById('liste').innerHTML=html;
+  }).catch(e=>{document.getElementById('liste').innerText="Erreur, réessaie.";});
 }
-
-function signaler(){
-  var mat = document.getElementById('matriculeProbleme').value.trim().toUpperCase();
-  var txt = document.getElementById('texteProbleme').value;
-  if(!mat || !txt){ alert("Mets le matricule et le problème"); return; }
-  var chauffeurs = JSON.parse(localStorage.getItem('chauffeurs') || '[]');
-  var trouve = false;
-  for(var i=0;i<chauffeurs.length;i++){
-    if(chauffeurs[i].matricule === mat){
-      if(!chauffeurs[i].infractions) chauffeurs[i].infractions = [];
-      chauffeurs[i].infractions.push(txt + " - " + new Date().toLocaleDateString());
-      trouve = true;
-    }
-  }
-  if(!trouve){ alert("Matricule introuvable : " + mat); return; }
-  localStorage.setItem('chauffeurs', JSON.stringify(chauffeurs));
-  alert("Problème enregistré sur " + mat);
-  afficher();
-}
-afficher();
-</script>
-</body>
-</html>
+charger();
+</script></body></html>
