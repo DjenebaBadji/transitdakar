@@ -1,109 +1,21 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inscription Chauffeur - Teranga Transport</title>
-<style>
-body{font-family:Arial;background:#f2f2f2;padding:15px}
-.box{background:white;max-width:450px;margin:auto;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-h2{text-align:center;color:#0a7a42}
-label{font-weight:bold;display:block;margin-top:12px}
-input,select{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:12px;margin-top:15px;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-.btn-vert{background:#0a7a42;color:white}
-.btn-orange{background:#ff8c00;color:white}
-.matricule{background:#e8f5e9;padding:15px;text-align:center;border-radius:10px;margin-top:15px;display:none}
-.matricule b{font-size:28px;color:#0a7a42}
-.dispo{text-align:center;margin-top:10px;font-weight:bold}
-</style>
-</head>
-<body>
-<div class="box">
-<h2>🚕 Inscription Chauffeur</h2>
-
-<label>Nom complet</label>
-<input id="nom" placeholder="Ex: Moussa Diallo">
-
-<label>Téléphone / WhatsApp</label>
-<input id="tel" placeholder="Ex: 77 123 45 67">
-
-<label>Numéro Permis</label>
-<input id="permis" placeholder="Ex: 123456789">
-
-<label>Numéro CIN</label>
-<input id="cin" placeholder="Ex: 1234567890123">
-
-<label>Voiture</label>
-<input id="voiture" placeholder="Ex: Toyota Corolla - Blanche">
-
-<label>Plaque d'immatriculation</label>
-<input id="plaque" placeholder="Ex: DK-1234-AB">
-
-<label>Service</label>
-<select id="service">
-<option>Voiture Privée</option>
-<option>Mini-Bus</option>
-<option>Colis Express</option>
-</select>
-
-<button class="btn-vert" onclick="inscrire()">S'INSCRIRE</button>
-
-<div id="resultat" class="matricule">
-Ton matricule est :<br>
-<b id="monMatricule">CH-001</b><br>
-<span>Note-le bien ! C'est ton identifiant.</span><br><br>
-<button class="btn-orange" onclick="setDispo()">✅ JE SUIS DISPONIBLE</button>
-<div id="statut" class="dispo"></div>
-</div>
-
-</div>
-
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Chauffeur - Teranga</title>
+<style>body{font-family:Arial;background:#f2f2f2;padding:15px}.box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:12px}h2{text-align:center;color:#0a7a42}input,select{width:100%;padding:12px;margin-top:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{width:100%;padding:14px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold;margin-top:15px}</style></head>
+<body><div class="box"><h2>🚕 Inscription Chauffeur</h2>
+<input id="nom" placeholder="Nom complet"><input id="tel" placeholder="Téléphone ex: 77 123 45 67"><input id="plaque" placeholder="Plaque ex: DK-1234-AB"><input id="voiture" placeholder="Voiture ex: Toyota Corolla">
+<select id="service"><option value="Taxi">Taxi</option><option value="Dakar - Thiès">Dakar - Thiès</option><option value="Dakar - Mbour">Dakar - Mbour</option><option value="Dakar - Saint-Louis">Dakar - Saint-Louis</option></select>
+<label style="display:block;margin-top:12px"><input type="checkbox" id="dispo" checked style="width:auto"> Je suis DISPONIBLE maintenant</label>
+<button onclick="inscrire()">S'INSCRIRE</button><p id="msg" style="text-align:center;color:green"></p><p style="text-align:center"><a href="index.html">Retour Client</a></p></div>
 <script>
+var URL_SHEET = "https://script.google.com/macros/s/AKfycbzoLFh807wpfhPOAb7XGRweo1kQf0sjxKXrLPCiMqVfVbYsCfR30zFXZKPF5zjmnGOA/exec";
 function inscrire(){
-  var nom = document.getElementById('nom').value;
-  var tel = document.getElementById('tel').value;
-  var plaque = document.getElementById('plaque').value;
-  if(!nom || !tel || !plaque){ alert("Remplis Nom, Téléphone et Plaque"); return; }
-
-  var chauffeurs = JSON.parse(localStorage.getItem('chauffeurs') || '[]');
-  var numero = chauffeurs.length + 1;
-  var matricule = "CH-" + String(numero).padStart(3,'0');
-
-  var nouveau = {
-    matricule: matricule,
-    nom: nom,
-    tel: tel,
-    permis: document.getElementById('permis').value,
-    cin: document.getElementById('cin').value,
-    voiture: document.getElementById('voiture').value,
-    plaque: plaque,
-    service: document.getElementById('service').value,
-    dispo: false,
-    voyages: 0,
-    infractions: []
-  };
-
-  chauffeurs.push(nouveau);
-  localStorage.setItem('chauffeurs', JSON.stringify(chauffeurs));
-  localStorage.setItem('monMatricule', matricule);
-
-  document.getElementById('monMatricule').textContent = matricule;
-  document.getElementById('resultat').style.display = 'block';
-  alert("Bienvenue " + nom + " ! Ton matricule est " + matricule);
+  var nom=document.getElementById('nom').value, tel=document.getElementById('tel').value, plaque=document.getElementById('plaque').value, voiture=document.getElementById('voiture').value, service=document.getElementById('service').value, dispo=document.getElementById('dispo').checked;
+  if(!nom||!tel){alert("Mets nom et téléphone");return;}
+  var mat="CH-"+Math.floor(100+Math.random()*900);
+  var data={matricule:mat,nom:nom,tel:tel,plaque:plaque,voiture:voiture,service:service,dispo:dispo?"OUI":"NON"};
+  document.getElementById('msg').innerText="Envoi en cours...";
+  fetch(URL_SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(){
+    document.getElementById('msg').innerText="✅ Inscrit ! Ton matricule : "+mat+" - L'admin te voit maintenant !";
+  });
 }
-
-function setDispo(){
-  var matricule = localStorage.getItem('monMatricule');
-  var chauffeurs = JSON.parse(localStorage.getItem('chauffeurs') || '[]');
-  for(var i=0;i<chauffeurs.length;i++){
-    if(chauffeurs[i].matricule === matricule){
-      chauffeurs[i].dispo = true;
-    }
-  }
-  localStorage.setItem('chauffeurs', JSON.stringify(chauffeurs));
-  document.getElementById('statut').textContent = "🟢 Tu es DISPONIBLE. L'admin te voit.";
-}
-</script>
-</body>
-</html>
+</script></body></html>
