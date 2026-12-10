@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transit Dakar Express</title>
-<style>body{font-family:Arial;background:#f0f7ff;padding:15px}.box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:12px}h2{text-align:center;color:#007bff}select,input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}button{width:100%;padding:14px;background:#007bff;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px}.prix{background:#e7f3ff;padding:15px;border-radius:10px;text-align:center;margin-top:10px}label{font-size:13px;color:#555}</style></head>
+<style>body{font-family:Arial;background:#f0f7ff;padding:15px}.box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:12px}h2{text-align:center;color:#007bff}select,input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}button{width:100%;padding:14px;background:#007bff;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin-top:8px}.btn2{background:#ff9800}.btn3{background:#4caf50}.btn4{background:#e65100}.prix{background:#e7f3ff;padding:15px;border-radius:10px;text-align:center;margin-top:10px}label{font-size:13px;color:#555}.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.menu button{font-size:13px;padding:11px}</style></head>
 <body><div class="box"><h2>🚚 Transit Dakar Express</h2>
-<label>Départ :</label><select id="depart" onchange="calculer()"><option value="0">Dakar - Plateau (0 km)</option><option value="15">Rufisque (15 km)</option><option value="20">Pikine (20 km)</option><option value="70">Thiès (70 km)</option><option value="80">Mbour (80 km)</option><option value="190">Touba (190 km)</option><option value="190">Kaolack (190 km)</option><option value="270">Saint-Louis (270 km)</option><option value="320">Fatick (320 km)</option><option value="450">Ziguinchor (450 km)</option></select>
+<div class="menu"><button onclick="show('calc')">💰 Devis</button><button onclick="show('suivi')" class="btn2">📦 Suivre mon colis</button><button onclick="show('services')" class="btn3">🚕 Services</button><button onclick="window.location.href='chauffeur.html'" class="btn4">🧑‍✈️ Devenir Chauffeur</button></div>
+<div id="calc"><label>Départ :</label><select id="depart" onchange="calculer()"><option value="0">Dakar - Plateau (0 km)</option><option value="15">Rufisque (15 km)</option><option value="20">Pikine (20 km)</option><option value="70">Thiès (70 km)</option><option value="80">Mbour (80 km)</option><option value="190">Touba (190 km)</option><option value="190">Kaolack (190 km)</option><option value="270">Saint-Louis (270 km)</option><option value="320">Fatick (320 km)</option><option value="450">Ziguinchor (450 km)</option></select>
 <label>Arrivée :</label><select id="arrivee" onchange="calculer()"><option value="70">Thiès - Centre-ville (70 km)</option><option value="15">Rufisque (15 km)</option><option value="20">Pikine (20 km)</option><option value="80">Mbour (80 km)</option><option value="190">Touba (190 km)</option><option value="190">Kaolack (190 km)</option><option value="270">Saint-Louis (270 km)</option><option value="320">Fatick (320 km)</option><option value="450">Ziguinchor (450 km)</option><option value="0">Dakar - Plateau (0 km)</option></select>
 <label>Service :</label><select id="service" onchange="calculer()"><option value="250">Voiture Privée / Colis Express</option><option value="40">Mini-Bus</option><option value="100">Colis 2kg</option></select>
-<div class="prix"><div id="km">Distance : -- km</div><div id="total" style="font-size:24px;font-weight:bold;margin-top:5px">-- FCFA</div><div id="detail" style="font-size:12px;color:#555"></div></div>
-<button onclick="reserver()">Réserver cet envoi →</button><p id="msg" style="text-align:center;font-weight:bold"></p>
-<p style="text-align:center;font-size:12px"><a href="chauffeur.html">Je suis Chauffeur</a> | <a href="admin.html">Admin</a></p></div>
+<div class="prix"><div id="km">Distance : -- km</div><div id="total" style="font-size:24px;font-weight:bold">-- FCFA</div><div id="detail" style="font-size:12px;color:#555"></div></div>
+<button onclick="reserver()">Réserver cet envoi →</button></div>
+<div id="suivi" style="display:none"><h3 style="text-align:center">📦 Suivre mon colis</h3><label>Ton code de suivi</label><input id="code" placeholder="Ex: TRK-123"><button onclick="suivre()" class="btn2">🔍 SUIVRE</button><p id="msgSuivi" style="text-align:center;font-weight:bold"></p></div>
+<div id="services" style="display:none"><h3 style="text-align:center">Nos Services</h3><p>🚕 <b>Voiture Privée</b> - Pour toi seul, rapide</p><p>🚌 <b>Mini-Bus</b> - Moins cher, partagé</p><p>📦 <b>Colis Express</b> - Envoi de colis partout au Sénégal</p><button onclick="show('calc')" class="btn3">💰 Faire un devis</button></div>
+<p id="msg" style="text-align:center;font-weight:bold"></p>
+<button onclick="window.location.href='chauffeur.html'" class="btn4">🧑‍✈️ JE VEUX DEVENIR CHAUFFEUR - M'inscrire</button>
+<p style="text-align:center;font-size:12px"><a href="admin.html">Admin</a></p></div>
 <script>
-function calculer(){
- var d=parseInt(document.getElementById('depart').value); var a=parseInt(document.getElementById('arrivee').value); var prixKm=parseInt(document.getElementById('service').value);
- var dist=Math.abs(a-d); if(dist==0) dist=10;
- var base=3000; var total=base + (dist * prixKm);
- document.getElementById('km').innerText="Distance : "+dist+" km";
- document.getElementById('total').innerText=total.toLocaleString()+" FCFA";
- document.getElementById('detail').innerText="Base 3 000 F + "+dist+" km x "+prixKm+" F";
-}
+function show(id){document.getElementById('calc').style.display='none';document.getElementById('suivi').style.display='none';document.getElementById('services').style.display='none';document.getElementById(id).style.display='block';}
+function calculer(){var d=parseInt(document.getElementById('depart').value);var a=parseInt(document.getElementById('arrivee').value);var p=parseInt(document.getElementById('service').value);var dist=Math.abs(a-d);if(dist==0)dist=10;var total=3000+(dist*p);document.getElementById('km').innerText="Distance : "+dist+" km";document.getElementById('total').innerText=total.toLocaleString()+" FCFA";document.getElementById('detail').innerText="Base 3 000 F + "+dist+" km x "+p+" F";}
 calculer();
 function reserver(){document.getElementById('msg').innerText="✅ Réservation prise ! On t'appelle.";}
+function suivre(){var c=document.getElementById('code').value;if(!c){document.getElementById('msgSuivi').innerText="⚠️ Mets ton code";return;}document.getElementById('msgSuivi').innerText="📦 Colis "+c+" : En cours de livraison...";}
 </script></body></html>
