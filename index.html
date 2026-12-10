@@ -3,247 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transit Dakar Express + Transit Taxe - Traçabilité</title>
+<title>Transit Dakar Express</title>
 <style>
-body{margin:0;font-family:Arial;background:#111;color:white;text-align:center}
-header{background:#FFD400;color:black;padding:20px}
-h1{margin:0;font-size:24px}
-.sub{font-size:14px}
-.box{background:#222;margin:15px;padding:20px;border-radius:15px}
-button{width:100%;padding:14px;margin:8px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.yellow{background:#FFD400;color:black}
-.green{background:#25D366;color:white}
-.white{background:white;color:black}
-.red{background:#ff4444;color:white}
-input,select{width:92%;padding:12px;margin:7px 0;border-radius:8px;border:none;font-size:15px}
-.footer{font-size:13px;color:#ccc;padding:15px}
-a{color:white;text-decoration:none}
-.card{background:white;color:black;padding:15px;border-radius:10px;text-align:left;margin-top:10px;font-size:14px;line-height:1.7}
-.badge{background:#FFD400;color:black;padding:4px 8px;border-radius:6px;font-weight:bold}
-table{width:100%;background:white;color:black;border-radius:10px;font-size:13px;border-collapse:collapse}
-td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+body{font-family:Arial,sans-serif;margin:0;background:#eef4ff;color:#222}
+header{background:linear-gradient(135deg,#0033cc,#0066ff);color:white;padding:25px 15px 35px;text-align:left;border-radius:0 0 30px 30px}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0}
+.box{max-width:520px;margin:-15px auto 0;padding:0 15px 20px}
+.card{background:white;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:block;text-align:center;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;margin:10px 0}
+.btn-bleu{background:#0066ff;color:white}
+.btn-orange{background:#ff9900;color:white}
+.btn-vert{background:#25D366;color:white}
+select{width:100%;padding:12px;border:2px solid #dbe6ff;border-radius:10px;font-size:16px;margin:5px 0}
+.prix{background:#eaf2ff;border:2px solid #0066ff;color:#0033cc;padding:15px;border-radius:12px;text-align:center}
+.prix b{font-size:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
+.grid div{background:#f7f9ff;padding:10px;border-radius:12px;font-size:13px}
+.small{font-size:13px;color:#666;text-align:center}
+input{width:100%;padding:12px;border:2px solid #dbe6ff;border-radius:10px;font-size:16px;box-sizing:border-box}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🚕 TRANSIT DAKAR EXPRESS<br>+ TRANSIT TAXE</h1>
-<div class="sub">Dakar - Pikine - Rufisque - Yeumbeul</div>
-<div class="sub"><b>Traçabilité totale : Aucune course sans chauffeur identifié</b></div>
-  <div style="text-align:center; margin:15px;">
-<a href="suivi.html" style="display:inline-block; background:#ff9900; color:white; padding:15px 25px; font-size:18px; font-weight:bold; text-decoration:none; border-radius:10px;">🔍 SUIVRE MON COLIS</a>
-</div>
-<div style="text-align:center; margin-top:15px;">
-<!-- 3 IMAGES SERVICES -->
-<div style="display:flex; gap:10px; padding:10px; text-align:center;">
-  <div style="flex:1; background:white; border-radius:12px; overflow:hidden;">
-    <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800" style="width:100%; height:130px; object-fit:cover;">
-    <div style="padding:10px;"><b>🚗 Voiture Privée</b><br><b style="color:#2563eb;">25.000 F</b><br><span style="font-size:13px;">Confort, climatisé</span></div>
-  </div>
-  <div style="flex:1; background:white; border-radius:12px; overflow:hidden;">
-    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800" style="width:100%; height:130px; object-fit:cover;">
-    <div style="padding:10px;"><b>🚌 Mini-Bus</b><br><b style="color:#2563eb;">3.000 F</b><br><span style="font-size:13px;">Par personne</span></div>
-  </div>
-  <div style="flex:1; background:white; border-radius:12px; overflow:hidden;">
-    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800" style="width:100%; height:130px; object-fit:cover;">
-    <div style="padding:10px;"><b>📦 Colis</b><br><b style="color:#2563eb;">3.000 F</b><br><span style="font-size:13px;">Rapide et sécurisé</span></div>
-  </div>
-</div>
-<!-- FIN IMAGES -->
-  
-  <button id="btnDispo" onclick="if(this.innerText.includes('disponible')){this.innerText='🔴 Je ne suis pas disponible'; this.style.background='#ef4444';}else{this.innerText='🟢 Je suis disponible'; this.style.background='#22c55e';}" style="background:#22c55e;color:white;padding:12px 20px;border:none;border-radius:20px;font-weight:bold;font-size:16px;">🟢 Je suis disponible</button>
-<p style="font-size:13px;color:#666;margin-top:5px;">Chauffeur : clique pour dire si tu es libre</p>
-</div>
-  <div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
-<p><b>⭐ Note ton chauffeur :</b></p>
-<div style="font-size:32px;">
-<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 1 étoile ⭐'" style="cursor:pointer;">⭐</span>
-<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 2 étoiles ⭐⭐'" style="cursor:pointer;">⭐</span>
-<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 3 étoiles ⭐⭐⭐'" style="cursor:pointer;">⭐</span>
-<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 4 étoiles ⭐⭐⭐⭐'" style="cursor:pointer;">⭐</span>
-<span onclick="document.getElementById('texteEtoiles').innerText='Merci ! Tu as mis 5 étoiles ⭐⭐⭐⭐⭐ Super chauffeur !'" style="cursor:pointer;">⭐</span>
-</div>
-<p id="texteEtoiles" style="font-size:14px;color:#666;">Clique sur une étoile</p>
-</div>
-<div class="sub">Centrale WhatsApp : +221 77 471 30 94</div>
+<h1>🚢 TRANSIT<br>DAKAR EXPRESS 🇸🇳</h1>
+<p><b>Bienvenue,</b><br>Bonjour, où souhaitez-vous expédier aujourd'hui ?</p>
 </header>
-<!-- CALCULATEUR DE PRIX - TOUTES LOCALITES -->
-<div style="background:white;color:black;padding:20px;border-radius:15px;margin:10px;text-align:center;">
-<h3>💰 Calculateur de Prix</h3>
-<p>Départ :</p>
-<select id="dep2" style="width:100%;padding:12px;border-radius:10px;"></select>
-<p>Destination :</p>
-<select id="dest2" style="width:100%;padding:12px;border-radius:10px;"></select>
-<p>Nombre de personnes :</p>
-<input id="nb2" type="number" value="1" min="1" style="width:100%;padding:12px;border-radius:10px;">
-<p>Type :</p>
-<select id="type2" style="width:100%;padding:12px;border-radius:10px;">
-<option value="standard">🚕 Standard - 1000F + 200F / km</option>
-<option value="prive">🚗 Voiture Privée - 5000F + 200F / km</option>
-<option value="premiere">⭐ Première Classe - 5000F + 200F / km</option>
-<option value="minibus">🚌 Mini-Bus - 500F + 50F / km / personne</option>
-<option value="colis">📦 Colis - 1000F + 40F / km</option>
-</select><br><br>
-<button onclick="estimer2()" style="background:#facc15;border:none;padding:15px;width:100%;border-radius:10px;font-weight:bold;">CALCULER</button>
-<h2 id="prix2" style="color:green;">---</h2>
-<p id="detail2"></p>
-<p style="font-size:12px;color:#888;">Standard = 1000F + 200F/km | Privée = 5000F + 200F/km | Mini-Bus = 500F + 50F/km / pers | Colis = 1000F + 40F/km</p>
-</div>
-<script>
-var lieux2 = {
-"Dakar Plateau":[14.67,-17.44],"Almadies":[14.74,-17.52],"Mermoz":[14.71,-17.47],"Ouakam":[14.72,-17.49],"Yoff":[14.76,-17.47],"Hann":[14.72,-17.43],"Pikine":[14.76,-17.39],"Guédiawaye":[14.78,-17.39],"Yeumbeul":[14.77,-17.37],"Keur Massar":[14.79,-17.33],"Rufisque":[14.71,-17.27],"Bargny":[14.69,-17.23],"Diamniadio":[14.71,-17.20],"Sangalkam":[14.78,-17.22],"Sébikotane":[14.74,-17.13],"Parcelles Assainies":[14.77,-17.41],"Médina":[14.67,-17.45],"Grand Dakar":[14.69,-17.44],"Fass":[14.68,-17.44],
-"Thiès":[14.79,-16.92],"Tivaouane":[14.95,-16.62],"Mékhé":[15.11,-16.63],"Mbour":[14.41,-16.96],"Saly":[14.43,-17.00],"Joal":[14.16,-16.62],
-"Saint-Louis":[16.02,-16.49],"Louga":[15.61,-16.22],"Diourbel":[14.65,-16.23],"Fatick":[14.33,-16.41],"Kaolack":[14.15,-16.07],"Kolda":[12.88,-14.94],"Ziguinchor":[12.58,-16.27],"Tambacounda":[13.77,-13.66],"Kédougou":[12.55,-12.17],"Sédhiou":[12.70,-15.55],"Matam":[15.65,-13.25],"Kaffrine":[14.10,-15.54]
-};
-var dep2=document.getElementById('dep2'), dest2=document.getElementById('dest2');
-for(var v in lieux2){ dep2.innerHTML+='<option>'+v+'</option>'; dest2.innerHTML+='<option>'+v+'</option>'; }
-dep2.value="Yeumbeul"; dest2.value="Dakar Plateau";
-function distanceKm2(a,b){
-  var R=6371, dLat=(b[0]-a[0])*Math.PI/180, dLon=(b[1]-a[1])*Math.PI/180;
-  var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
-  return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)));
-}
-function estimer2(){
-  var d=dep2.value, a=dest2.value, nb=parseInt(document.getElementById('nb2').value||1);
-  var t=document.getElementById('type2').value;
-  var km = (d==a) ? 3 : distanceKm2(lieux2[d], lieux2[a]);
-  var prix=0, txt="";
-  if(t=='minibus'){ prix=(500+(km*50))*nb; txt="🚌 Mini-Bus - "+d+" → "+a+" - "+km+" km - "+nb+" personne(s)"; }
-  else if(t=='colis'){ prix=1000+(km*40); txt="📦 Colis - "+d+" → "+a+" - "+km+" km"; }
-  else if(t=='prive'){ prix=5000+(km*200); txt="🚗 Voiture Privée - "+d+" → "+a+" - "+km+" km"; }
-  else if(t=='premiere'){ prix=5000+(km*200); txt="⭐ Première Classe - "+d+" → "+a+" - "+km+" km"; }
-  else { prix=1000+(km*200); txt="🚕 Standard - "+d+" → "+a+" - "+km+" km"; }
-  document.getElementById('prix2').innerText=prix.toLocaleString('fr-FR')+" F CFA";
-  document.getElementById('detail2').innerText=txt;
-}
-</script>
-<!-- FIN CALCULATEUR -->
+
 <div class="box">
-<h2>Bienvenue</h2>
-<p>Colis, courses et taxi rapide et sécurisé à Dakar</p>
-<button class="yellow" onclick="show('chauffeur')">🚕 Devenir Chauffeur - Obtenir CH-xxx</button>
-<button class="green" onclick="show('suivi')">📦 Suivre ma course / Voir fiche chauffeur</button>
-<button class="white" onclick="show('nouvelle')">📝 Nouvelle Course - Créer une fiche</button>
-<button class="red" onclick="openAdmin()">🔒 Historique Admin - Toi seul</button>
-<a href="https://wa.me/221774713094?text=Bonjour%20Transit%20Dakar%20Express%2C%20je%20veux%20une%20course" target="_blank"><button class="green">💬 WhatsApp Centrale - 77 471 30 94</button></a>
-  <p style="font-size:14px">Paiement : Orange Money / Wave : 77 471 30 94</p>
+
+<!-- SUIVI -->
+<div class="card">
+<h3 style="margin:0">📦 Suivre mon colis <span style="float:right;color:green;font-size:12px">● EN DIRECT</span></h3>
+<p style="color:#666">Suivez votre envoi en temps réel</p>
+<input id="code" placeholder="N° de suivi (ex: TD2026-001)">
+<a class="btn btn-bleu" href="suivi.html" onclick="localStorage.setItem('code',document.getElementById('code').value)">Suivre →</a>
+<p style="background:#f0f7ff;padding:10px;border-radius:10px">🚚 <b>Colis vers Thiès</b> - TDK-846739<br>Dakar ✅ - Pikine ✅ - <b>En route</b> → Thiès</p>
 </div>
 
-<div class="box" id="chauffeur" style="display:none">
-<h2>Devenir Chauffeur</h2>
-<p>Tu auras un numéro unique qui ne change jamais, même si tu changes de téléphone.</p>
-<input id="nomC" placeholder="Nom complet - ex: Moussa Diallo">
-<input id="telC" placeholder="Téléphone - ex: 77 471 30 94">
-<input id="plaqueC" placeholder="Plaque véhicule - ex: DK-1234-AA">
-<input id="voitureC" placeholder="Voiture - ex: Toyota Corolla Blanche">
-<input id="quartierC" placeholder="Quartier - ex: Yeumbeul">
-<button class="yellow" onclick="inscrire()">S'inscrire et obtenir mon CH-xxx</button>
-<p id="msgC"></p>
-</div>
-
-<div class="box" id="suivi" style="display:none">
-<h2>Suivre ma course - Fiche détaillée</h2>
-<p>Teste avec : <b>TAXE-2026-058</b> ou <b>TAXE-2026-059</b></p>
-<input id="codeS" placeholder="Numéro course - ex: TAXE-2026-058">
-<button class="yellow" onclick="suivre()">Voir fiche complète + chauffeur</button>
-<div id="msgS"></div>
-<a href="https://wa.me/221774713094?text=Bonjour%2C%20je%20veux%20suivre%20ma%20course" target="_blank"><button class="green">Signaler un problème sur WhatsApp</button></a>
-</div>
-
-<div class="box" id="nouvelle" style="display:none">
-<h2>Nouvelle Course - Fiche à remplir</h2>
-<input id="clientN" placeholder="Nom du client">
-<input id="departN" placeholder="Adresse départ">
-<input id="arriveeN" placeholder="Adresse arrivée">
-<select id="chauffeurN">
-<option value="">Choisir chauffeur</option>
-<option value="CH-001 - Moussa Diallo - DK-1234-AA">CH-001 - Moussa Diallo - DK-1234-AA</option>
-<option value="CH-002 - Ibrahima Ndiaye - DK-5678-CD">CH-002 - Ibrahima Ndiaye - DK-5678-CD</option>
-<option value="CH-003 - Mamadou Diallo - DK-9012-EF">CH-003 - Mamadou Diallo - DK-9012-EF</option>
+<!-- CALCUL PRIX -->
+<div class="card">
+<h3 style="margin:0">🧮 Calcul du prix</h3>
+<p>DAKAR → THIÈS</p>
+<label>Départ :</label>
+<select id="depart"><option>Dakar - Plateau</option><option>Thiès</option><option>Mbour</option><option>Saint-Louis</option></select>
+<label>Arrivée :</label>
+<select id="arrivee"><option>Thiès - Centre-ville</option><option>Dakar</option><option>Mbour</option><option>Saint-Louis</option></select>
+<label>Service :</label>
+<select id="service" onchange="calculerPrix()">
+<option value="25000">Voiture Privée / Colis Express - 25.000 FCFA</option>
+<option value="3000">Mini-Bus - 3.000 FCFA</option>
+<option value="8500">Colis 2kg - 8.500 FCFA</option>
 </select>
-<button class="yellow" onclick="creerCourse()">Créer la fiche + Envoyer sur WhatsApp</button>
-<p id="msgN"></p>
+<p>70 km &nbsp;|&nbsp; 24h &nbsp;|&nbsp; 10 kg</p>
+<div class="prix">Frais de transport total<br><b><span id="prix">25 000</span> FCFA</b> ✅ TTC<br><small>Base 18 000 F + Taxe & Assurance 3 500 F + Livraison 3 500 F</small></div>
+<a class="btn btn-bleu" href="https://wa.me/221774713094">Réserver cet envoi →</a>
 </div>
 
-<div class="box" id="admin" style="display:none">
-<h2>Historique Admin - Toi seul</h2>
-<p>Mot de passe Admin :</p><input id="pass" type="password" placeholder="Mot de passe admin">
-<button class="white" onclick="admin()">Voir tout l'historique</button>
-<div id="msgA"></div>
+<!-- SERVICES -->
+<div class="card">
+<h3 style="margin:0">Nos services</h3>
+<div class="grid">
+<div>📦<br>Envoi colis</div>
+<div>✈️<br>Fret aérien</div>
+<div>🚢<br>Fret maritime</div>
+<div>🛃<br>Douane</div>
+<div>🏠<br>Stockage</div>
+<div>🛵<br>Livraison 24h</div>
+<div>📍<br>Suivi GPS</div>
+<div>🎧<br>Assistance 7j/7</div>
+</div>
 </div>
 
-<div class="footer">Transit Dakar Express © 2026 - Traçabilité totale<br>Centrale : +221 77 471 30 94 - <a href="https://wa.me/221774713094">wa.me/221774713094</a><br>En cas de problème, donne ton numéro de course.</div>
+<div class="card" style="text-align:center;background:#eaf2ff">
+<h3 style="margin:0">Besoin d'expédier en urgence ?</h3>
+<p>Un conseiller vous répond en moins de 5 min</p>
+<a class="btn btn-vert" href="https://wa.me/221774713094">💬 Discuter sur WhatsApp - 77 471 30 94</a>
+<p class="small">Paiement : Wave - Orange Money - Espèces<br>Rufisque, Dakar - Sénégal</p>
+</div>
+
+</div>
 
 <script>
-function show(id){
-['chauffeur','suivi','nouvelle','admin'].forEach(x=>document.getElementById(x).style.display='none');
-document.getElementById(id).style.display='block';
-}
-function inscrire(){
-let n=document.getElementById('nomC').value;
-let t=document.getElementById('telC').value;
-let p=document.getElementById('plaqueC').value;
-let v=document.getElementById('voitureC').value;
-if(n==''||t==''||p==''){document.getElementById('msgC').innerText='Remplis nom, téléphone et plaque';return;}
-let code='CH-0'+Math.floor(100+Math.random()*900);
-document.getElementById('msgC').innerHTML='<div class="card"><b>✅ Inscrit !</b><br><span class="badge">'+code+'</span><br>Nom : '+n+'<br>Tél : '+t+'<br>Plaque : '+p+'<br>Voiture : '+v+'<br><br>Garde bien ton numéro '+code+', il ne change jamais.</div>';
-window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v),'_blank');
-}
-function suivre(){
-let c=document.getElementById('codeS').value.toUpperCase().trim();
-let box=document.getElementById('msgS');
-if(c==''){box.innerHTML='Tape ton numéro de course';return;}
-if(c=='TAXE-2026-058'){
-box.innerHTML='<div class="card"><b>✅ FICHE COURSE '+c+'</b><br><span class="badge">EN COURS</span><br><br>📅 Date : 05 Décembre 2026 à 23h15<br>👤 Client : Awa Fall<br>📦 Colis : Petit colis - Photo prise au départ<br>📍 Départ : Yeumbeul<br>📍 Arrivée : Rufisque<br><br>--- CHAUFFEUR RESPONSABLE ---<br>🆔 Numéro unique : <b>CH-001</b><br>👨 Nom : Moussa Diallo<br>📞 Tél chauffeur : 77 111 22 33<br>🚕 Voiture : Toyota Corolla Blanche<br>🔢 Plaque : DK-1234-AA<br>📸 Photo chauffeur + Photo colis enregistrées<br><br>⚠️ En cas de problème, dis à la centrale : <b>Course '+c+' - CH-001 - 05 Déc 23h15</b><br>☎️ Centrale : 77 471 30 94</div>';
-}
-else if(c=='TAXE-2026-059'){
-box.innerHTML='<div class="card"><b>✅ FICHE COURSE '+c+'</b><br><span class="badge">TERMINÉE</span><br><br>📅 Date : 06 Décembre 2026 à 10h05<br>👤 Client : Cheikh Sy<br>📦 Colis : Documents - Photo départ + arrivée<br>📍 Départ : Pikine<br>📍 Arrivée : Dakar Plateau<br>⭐ Note client : 5/5<br><br>--- CHAUFFEUR RESPONSABLE ---<br>🆔 Numéro unique : <b>CH-002</b><br>👨 Nom : Ibrahima Ndiaye<br>📞 Tél chauffeur : 78 456 78 90<br>🚕 Voiture : Hyundai i10 Grise<br>🔢 Plaque : DK-5678-CD<br><br>☎️ Centrale : 77 471 30 94</div>';
-}
-else box.innerHTML='Numéro inconnu. Envoie ton numéro sur WhatsApp au 77 471 30 94, on vérifie.';
-}
-function creerCourse(){
-let cl=document.getElementById('clientN').value;
-let d=document.getElementById('departN').value;
-let a=document.getElementById('arriveeN').value;
-let ch=document.getElementById('chauffeurN').value;
-if(cl==''||d==''||a==''||ch==''){document.getElementById('msgN').innerText='Remplis tout : client, départ, arrivée, chauffeur';return;}
-let num='TAXE-2026-0'+Math.floor(100+Math.random()*900);
-let now=new Date().toLocaleString('fr-FR');
-document.getElementById('msgN').innerHTML='<div class="card"><b>✅ Fiche créée : '+num+'</b><br>Date : '+now+'<br>Client : '+cl+'<br>Départ : '+d+'<br>Arrivée : '+a+'<br>Chauffeur : '+ch+'<br><br>Enregistrée. En cas de problème, ce chauffeur est responsable.</div>';
-window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVELLE COURSE '+num+' - Client: '+cl+' - De: '+d+' à: '+a+' - Chauffeur: '+ch+' - Date: '+now),'_blank');
-}
-function admin(){
-let p=document.getElementById('pass').value;
-if(p!='07062016'){document.getElementById('msgA').innerText='Mot de passe faux';return;}
-document.getElementById('msgA').innerHTML='<div class="card"><b>📋 HISTORIQUE COMPLET - ADMIN SEUL</b><br><br><table><tr><th>Course</th><th>Date</th><th>Chauffeur</th><th>Plaque</th></tr><tr><td>TAXE-2026-058</td><td>05 Déc 23h15</td><td>CH-001 Moussa Diallo</td><td>DK-1234-AA</td></tr><tr><td>TAXE-2026-059</td><td>06 Déc 10h05</td><td>CH-002 Ibrahima Ndiaye</td><td>DK-5678-CD</td></tr><tr><td>TAXE-2026-060</td><td>06 Déc 12h40</td><td>CH-003 Mamadou Diallo</td><td>DK-9012-EF</td></tr></table><br>Pour retrouver un chauffeur : cherche le numéro de course, tu as son nom, son téléphone, sa plaque et l’heure exacte. Il ne peut pas dire "ce n’est pas moi".</div>';
-}
-  function openAdmin(){
-  let code = prompt("Entrez le code Admin :");
-  if(code === "07062016"){
-    show('admin');
-  } else {
-    alert("Code incorrect ! Accès refusé.");
-  }
-}
-</script>
-<div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
-<p><b>🔍 Où veux-tu aller ?</b></p>
-<input id="depart" placeholder="Départ : ex Yeumbeul" style="padding:10px;border-radius:10px;border:1px solid #ccc;width:80%;margin:5px;">
-<br>
-<input id="arrivee" placeholder="Arrivée : ex Dakar" style="padding:10px;border-radius:10px;border:1px solid #ccc;width:80%;margin:5px;">
-<br>
-<button onclick="chercherPrix()" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;margin-top:10px;">Estimer le prix</button>
-<p id="resultatPrix" style="font-weight:bold;margin-top:10px;"></p>
-</div>
-<script>
-function chercherPrix(){
-var d=document.getElementById('depart').value.toLowerCase();
-var a=document.getElementById('arrivee').value.toLowerCase();
-var distances={'dakar':18,'pikine':6,'keur massar':9,'rufisque':18,'bargny':22,'diamniadio':30,'thies':70,'mbour':80,'kaolack':190,'saint louis':270,'saint-louis':270,'ziguinchor':450,'touba':180,'diourbel':150,'louga':200,'fatick':160,'kolda':550};
-var dist=0;
-for(var ville in distances){ if(d.includes(ville)||a.includes(ville)){ dist=distances[ville]; } }
-if(dist==0){ dist=40; }
-var prix=Math.round((1500+dist*80)/500)*500;
-document.getElementById('resultatPrix').innerText="Prix estimé : "+prix+" F CFA (à confirmer sur WhatsApp) - Environ "+dist+" km";
+function calculerPrix(){
+  var prix = document.getElementById("service").value;
+  document.getElementById("prix").innerText = Number(prix).toLocaleString('fr-FR');
 }
 </script>
 </body>
