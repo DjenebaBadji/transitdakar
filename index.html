@@ -72,12 +72,17 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 </div>
 <script>
 function calc(){
-let n=document.getElementById('nb').value;
-let t=document.getElementById('type').value;
-let total=n*t;
-document.getElementById('res').innerHTML="Total : "+total+" F CFA";
-}
-</script>
+  var dep = parseInt(document.getElementById('dep').value);
+  var dest = parseInt(document.getElementById('dest').value);
+  var km = Math.abs(dest - dep);
+  if(km==0) km=10;
+  var t = document.getElementById('type').value;
+  var prixKm = 100;
+  if(t=="5000") prixKm=300;
+  if(t=="3000") prixKm=200;
+  var total = 3000 + (km * prixKm);
+  document.getElementById('res').innerHTML = "Distance : "+km+" km<br>Prix estimé : <b>"+total+" FCFA</b><br><small>Base 3 000 F + "+km+" km x "+prixKm+" F</small>";
+}</script>
 
 <div class="box">
 <h2>Bienvenue</h2>
