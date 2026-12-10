@@ -74,14 +74,21 @@ td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 function calc(){
   var dep = parseInt(document.getElementById('dep').value);
   var dest = parseInt(document.getElementById('dest').value);
+  var nb = parseInt(document.getElementById('nb').value) || 1;
   var km = Math.abs(dest - dep);
   if(km==0) km=10;
   var t = document.getElementById('type').value;
   var prixKm = 100;
   if(t=="5000") prixKm=300;
   if(t=="3000") prixKm=200;
-  var total = 3000 + (km * prixKm);
-  document.getElementById('res').innerHTML = "Distance : "+km+" km<br>Prix estimé : <b>"+total+" FCFA</b><br><small>Base 3 000 F + "+km+" km x "+prixKm+" F</small>";
+  var base = 3000 + (km * prixKm);
+  var total = base;
+  var texteNb = "";
+  if(t=="2000"){
+    total = base * nb;
+    texteNb = "Pour "+nb+" personne(s) x "+base+" F<br>";
+  }
+  document.getElementById('res').innerHTML = "Distance : "+km+" km<br>"+texteNb+"Prix estimé : <b>"+total+" FCFA</b><br><small>Base 3 000 F + "+km+" km x "+prixKm+" F</small>";
 }</script>
 
 <div class="box">
