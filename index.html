@@ -1,117 +1,22 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transit Dakar Express</title>
-<style>
-body{font-family:Arial,sans-serif;margin:0;background:#eef4ff;color:#222}
-header{background:linear-gradient(135deg,#0033cc,#0066ff);color:white;padding:25px 15px 35px;text-align:left;border-radius:0 0 30px 30px}
-header h1{margin:0;font-size:26px}
-header p{margin:5px 0}
-.box{max-width:520px;margin:-15px auto 0;padding:0 15px 20px}
-.card{background:white;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
-.btn{display:block;text-align:center;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;margin:10px 0}
-.btn-bleu{background:#0066ff;color:white}
-.btn-orange{background:#ff9900;color:white}
-.btn-vert{background:#25D366;color:white}
-select{width:100%;padding:12px;border:2px solid #dbe6ff;border-radius:10px;font-size:16px;margin:5px 0}
-.prix{background:#eaf2ff;border:2px solid #0066ff;color:#0033cc;padding:15px;border-radius:12px;text-align:center}
-.prix b{font-size:28px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
-.grid div{background:#f7f9ff;padding:10px;border-radius:12px;font-size:13px}
-.small{font-size:13px;color:#666;text-align:center}
-input{width:100%;padding:12px;border:2px solid #dbe6ff;border-radius:10px;font-size:16px;box-sizing:border-box}
-</style>
-</head>
-<body>
-
-<header>
-<h1>🚢 TRANSIT<br>DAKAR EXPRESS 🇸🇳</h1>
-<p><b>Bienvenue,</b><br>Bonjour, où souhaitez-vous expédier aujourd'hui ?</p>
-</header>
-
-<div class="box">
-  <div class="card">
-<h3 style="margin:0;text-align:center">Bienvenue<br><span style="font-weight:normal;font-size:14px;color:#666">Colis, courses et taxi rapide et sécurisé à Dakar</span></h3>
-<a class="btn btn-orange" href="https://wa.me/221774713094?text=Bonjour%20je%20veux%20devenir%20chauffeur">🚗 Devenir Chauffeur - Obtenir CH-xxx</a>
-<a class="btn btn-vert" href="suivi.html">📦 Suivre ma course / Voir fiche chauffeur</a>
-<a class="btn" style="background:white;color:#222;border:2px solid #ddd" href="tableau.html">📝 Nouvelle Course - Créer une fiche</a>
-<a class="btn" style="background:#ff2d2d;color:white" href="tableau.html">🔒 Historique Admin - Toi seul</a>
-<a class="btn btn-vert" href="https://wa.me/221774713094">💬 WhatsApp Centrale - 77 471 30 94</a>
-</div>
-
-<!-- SUIVI -->
-<div class="card">
-<h3 style="margin:0">📦 Suivre mon colis <span style="float:right;color:green;font-size:12px">● EN DIRECT</span></h3>
-<p style="color:#666">Suivez votre envoi en temps réel</p>
-<input id="code" placeholder="N° de suivi (ex: TD2026-001)">
-<a class="btn btn-bleu" href="suivi.html" onclick="localStorage.setItem('code',document.getElementById('code').value)">Suivre →</a>
-<p style="background:#f0f7ff;padding:10px;border-radius:10px">🚚 <b>Colis vers Thiès</b> - TDK-846739<br>Dakar ✅ - Pikine ✅ - <b>En route</b> → Thiès</p>
-</div>
-
-<!-- CALCUL PRIX -->
-<div class="card">
-<h3 style="margin:0">🧮 Calcul du prix</h3>
-<p>DAKAR → THIÈS</p>
-<label>Départ :</label>
-<select id="depart" onchange="calculerPrix()"><option>Dakar - Plateau</option><option>Dakar - Almadies</option><option>Dakar - AIBD</option><option>Pikine</option><option>Guédiawaye</option><option>Rufisque</option><option>Bargny</option><option>Thiès</option><option>Tivaouane</option><option>Mbour</option><option>Saly</option><option>Joal-Fadiouth</option><option>Saint-Louis</option><option>Louga</option><option>Diourbel</option><option>Bambey</option><option>Kaolack</option><option>Fatick</option><option>Kaffrine</option><option>Ziguinchor</option><option>Kolda</option><option>Sédhiou</option><option>Tambacounda</option><option>Kédougou</option><option>Matam</option><option>Podor</option><option>Kanel</option><option>Touba</option></select>
-<label>Arrivée :</label>
-<select id="arrivee" onchange="calculerPrix()"><option>Thiès - Centre-ville</option><option>Dakar - Plateau</option><option>Dakar - Almadies</option><option>Dakar - AIBD</option><option>Pikine</option><option>Guédiawaye</option><option>Rufisque</option><option>Bargny</option><option>Thiès</option><option>Tivaouane</option><option>Mbour</option><option>Saly</option><option>Joal-Fadiouth</option><option>Saint-Louis</option><option>Louga</option><option>Diourbel</option><option>Bambey</option><option>Kaolack</option><option>Fatick</option><option>Kaffrine</option><option>Ziguinchor</option><option>Kolda</option><option>Sédhiou</option><option>Tambacounda</option><option>Kédougou</option><option>Matam</option><option>Podor</option><option>Kanel</option><option>Touba</option></select>
-<label>Service :</label>
-<select id="service" onchange="calculerPrix()">
-<option value="25000">Voiture Privée / Colis Express - 25.000 FCFA</option>
-<option value="3000">Mini-Bus - 3.000 FCFA</option>
-<option value="8500">Colis 2kg - 8.500 FCFA</option>
-</select>
-<span id="km">70 km</span>
-<div class="prix">Frais de transport total<br><b><span id="prix">25 000</span> FCFA</b> ✅ TTC<br><small>Base 18 000 F + Taxe & Assurance 3 500 F + Livraison 3 500 F</small></div>
-<a class="btn btn-bleu" href="https://wa.me/221774713094">Réserver cet envoi →</a>
-</div>
-
-<!-- SERVICES -->
-<div class="card">
-<h3 style="margin:0">Nos services</h3>
-<div class="grid">
-<div>📦<br>Envoi colis</div>
-<div>✈️<br>Fret aérien</div>
-<div>🚢<br>Fret maritime</div>
-<div>🛃<br>Douane</div>
-<div>🏠<br>Stockage</div>
-<div>🛵<br>Livraison 24h</div>
-<div>📍<br>Suivi GPS</div>
-<div>🎧<br>Assistance 7j/7</div>
-</div>
-</div>
-
-<div class="card" style="text-align:center;background:#eaf2ff">
-<h3 style="margin:0">Besoin d'expédier en urgence ?</h3>
-<p>Un conseiller vous répond en moins de 5 min</p>
-<a class="btn btn-vert" href="https://wa.me/221774713094">💬 Discuter sur WhatsApp - 77 471 30 94</a>
-<p class="small">Paiement : Wave - Orange Money - Espèces<br>Rufisque, Dakar - Sénégal</p>
-</div>
-
-</div>
-
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transit Dakar Express</title>
+<style>body{font-family:Arial;background:#f0f7ff;padding:15px}.box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:12px}h2{text-align:center;color:#007bff}select,input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}button{width:100%;padding:14px;background:#007bff;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px}.prix{background:#e7f3ff;padding:15px;border-radius:10px;text-align:center;margin-top:10px}label{font-size:13px;color:#555}</style></head>
+<body><div class="box"><h2>🚚 Transit Dakar Express</h2>
+<label>Départ :</label><select id="depart" onchange="calculer()"><option value="0">Dakar - Plateau (0 km)</option><option value="15">Rufisque (15 km)</option><option value="20">Pikine (20 km)</option><option value="70">Thiès (70 km)</option><option value="80">Mbour (80 km)</option><option value="190">Touba (190 km)</option><option value="190">Kaolack (190 km)</option><option value="270">Saint-Louis (270 km)</option><option value="320">Fatick (320 km)</option><option value="450">Ziguinchor (450 km)</option></select>
+<label>Arrivée :</label><select id="arrivee" onchange="calculer()"><option value="70">Thiès - Centre-ville (70 km)</option><option value="15">Rufisque (15 km)</option><option value="20">Pikine (20 km)</option><option value="80">Mbour (80 km)</option><option value="190">Touba (190 km)</option><option value="190">Kaolack (190 km)</option><option value="270">Saint-Louis (270 km)</option><option value="320">Fatick (320 km)</option><option value="450">Ziguinchor (450 km)</option><option value="0">Dakar - Plateau (0 km)</option></select>
+<label>Service :</label><select id="service" onchange="calculer()"><option value="250">Voiture Privée / Colis Express</option><option value="40">Mini-Bus</option><option value="100">Colis 2kg</option></select>
+<div class="prix"><div id="km">Distance : -- km</div><div id="total" style="font-size:24px;font-weight:bold;margin-top:5px">-- FCFA</div><div id="detail" style="font-size:12px;color:#555"></div></div>
+<button onclick="reserver()">Réserver cet envoi →</button><p id="msg" style="text-align:center;font-weight:bold"></p>
+<p style="text-align:center;font-size:12px"><a href="chauffeur.html">Je suis Chauffeur</a> | <a href="admin.html">Admin</a></p></div>
 <script>
-function calculerPrix(){
-  var dep = document.getElementById('depart').value;
-  var arr = document.getElementById('arrivee').value;
-  var sel = document.getElementById('service');
-  var service = sel.options[sel.selectedIndex].text;
-  var places = parseInt(document.getElementById('places').value) || 1;
-  var kmVilles = {"Dakar - Plateau":0,"Dakar - Almadies":15,"Dakar - AIBD":45,"Pikine":12,"Guédiawaye":15,"Rufisque":25,"Bargny":30,"Thiès":70,"Tivaouane":90,"Mbour":80,"Saly":85,"Joal-Fadiouth":100,"Saint-Louis":270,"Louga":200,"Diourbel":150,"Bambey":120,"Kaolack":190,"Fatick":155,"Kaffrine":240,"Ziguinchor":450,"Kolda":500,"Sédhiou":420,"Tambacounda":460,"Kédougou":650,"Matam":520,"Podor":380,"Kanel":450,"Touba":190,"Thiès - Centre-ville":70};
-  var dist = Math.abs((kmVilles[dep]||0)-(kmVilles[arr]||0));
-  if(dist<10) dist=10;
-  var prix=0;
-  if(service.includes("Voiture")) prix=dist*400;
-  else if(service.includes("Mini")) prix=dist*25*places;
-  else if(service.includes("Colis")) prix=dist*50;
-  else prix=dist*400;
-  document.getElementById('prix').textContent = prix.toLocaleString('fr-FR') + " FCFA";
-  var kmEl=document.getElementById('km');
-  if(kmEl) kmEl.textContent=dist+" km";
+function calculer(){
+ var d=parseInt(document.getElementById('depart').value); var a=parseInt(document.getElementById('arrivee').value); var prixKm=parseInt(document.getElementById('service').value);
+ var dist=Math.abs(a-d); if(dist==0) dist=10;
+ var base=3000; var total=base + (dist * prixKm);
+ document.getElementById('km').innerText="Distance : "+dist+" km";
+ document.getElementById('total').innerText=total.toLocaleString()+" FCFA";
+ document.getElementById('detail').innerText="Base 3 000 F + "+dist+" km x "+prixKm+" F";
 }
-</script>
-</body>
-</html>
+calculer();
+function reserver(){document.getElementById('msg').innerText="✅ Réservation prise ! On t'appelle.";}
+</script></body></html>
