@@ -35,7 +35,6 @@ function inscrire(){
  var tel=document.getElementById('tel').value;
  var plaque=document.getElementById('plaque').value;
  var voiture=document.getElementById('voiture').value;
- var quartier=document.getElementById('quartier').value;
  var cni=document.getElementById('cni').value;
  var permis=document.getElementById('permis').value;
  var trajet=document.getElementById('trajet').value;
@@ -44,10 +43,9 @@ function inscrire(){
  var lng=document.getElementById('lng').value;
  if(!nom||!tel){document.getElementById('msg').innerText="⚠️ Mets ton nom et ton téléphone";return;}
  var mat="CH-"+Math.floor(100+Math.random()*900);
- var url=URL_SHEET+"?action=inscrire&matricule="+encodeURIComponent(mat)+"&nom="+encodeURIComponent(nom)+"&tel="+encodeURIComponent(tel)+"&plaque="+encodeURIComponent(plaque)+"&voiture="+encodeURIComponent(voiture)+"&quartier="+encodeURIComponent(quartier)+"&cni="+encodeURIComponent(cni)+"&permis="+encodeURIComponent(permis)+"&trajet="+encodeURIComponent(trajet)+"&dispo="+encodeURIComponent(dispo)+"&lat="+lat+"&lng="+lng;
+ var data={action:"inscrire",matricule:mat,nom:nom,tel:tel,plaque:plaque,voiture:voiture,service:trajet,dispo:dispo,infractions:"",cni:cni,permis:permis,trajet:trajet,lat:lat,lng:lng};
  document.getElementById('msg').innerText="Envoi...";
- fetch(url).then(r=>r.text()).then(t=>{
+ fetch(URL_SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).then(()=>{
   document.getElementById('msg').innerText="✅ Inscrit ! Ton matricule : "+mat;
  }).catch(e=>{document.getElementById('msg').innerText="Erreur, réessaie";});
-}
-</script></body></html>
+}</script></body></html>
