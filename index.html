@@ -194,7 +194,7 @@ let lieu=c=='TAXE-2026-058'?'Dakar':'Thiès';
 let box=document.getElementById('msg5');
 let d=document.createElement('div');
 d.innerHTML='<div class="card"><b>📍 Carte en direct : '+lieu+'</b><br><iframe width="100%" height="250" style="border:0;border-radius:12px" src="https://maps.google.com/maps?q='+lieu+',Senegal&output=embed"></iframe></div>';
-box.appendChild(d);
+box.innerHTML+=d.innerHTML;
 }
   function creerCourse(){
 let cl=document.getElementById('clientN').value;
