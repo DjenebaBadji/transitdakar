@@ -181,13 +181,22 @@ let box=document.getElementById('msgS');
 if(c==''){box.innerHTML='Tape ton numéro de course';return;}
 if(c=='TAXE-2026-058'){
 box.innerHTML='<div class="card"><b>✅ FICHE COURSE '+c+'</b><br><span class="badge">EN COURS</span><br><br>📅 Date : 05 Décembre 2026 à 23h15<br>👤 Client : Awa Fall<br>📦 Colis : Petit colis - Photo prise au départ<br>📍 Départ : Yeumbeul<br>📍 Arrivée : Rufisque<br><br>--- CHAUFFEUR RESPONSABLE ---<br>🆔 Numéro unique : <b>CH-001</b><br>👨 Nom : Moussa Diallo<br>📞 Tél chauffeur : 77 111 22 33<br>🚕 Voiture : Toyota Corolla Blanche<br>🔢 Plaque : DK-1234-AA<br>📸 Photo chauffeur + Photo colis enregistrées<br><br>⚠️ En cas de problème, dis à la centrale : <b>Course '+c+' - CH-001 - 05 Déc 23h15</b><br>☎️ Centrale : 77 471 30 94</div>';
+afficherCarte(c);
 }
 else if(c=='TAXE-2026-059'){
 box.innerHTML='<div class="card"><b>✅ FICHE COURSE '+c+'</b><br><span class="badge">TERMINÉE</span><br><br>📅 Date : 06 Décembre 2026 à 10h05<br>👤 Client : Cheikh Sy<br>📦 Colis : Documents - Photo départ + arrivée<br>📍 Départ : Pikine<br>📍 Arrivée : Dakar Plateau<br>⭐ Note client : 5/5<br><br>--- CHAUFFEUR RESPONSABLE ---<br>🆔 Numéro unique : <b>CH-002</b><br>👨 Nom : Ibrahima Ndiaye<br>📞 Tél chauffeur : 78 456 78 90<br>🚕 Voiture : Hyundai i10 Grise<br>🔢 Plaque : DK-5678-CD<br><br>☎️ Centrale : 77 471 30 94</div>';
+afficherCarte(c);
 }
 else box.innerHTML='Numéro inconnu. Envoie ton numéro sur WhatsApp au 77 471 30 94, on vérifie.';
 }
-function creerCourse(){
+function afficherCarte(c){
+let lieu=c=='TAXE-2026-058'?'Dakar':'Thiès';
+let box=document.getElementById('msg5');
+let d=document.createElement('div');
+d.innerHTML='<div class="card"><b>📍 Carte en direct : '+lieu+'</b><br><iframe width="100%" height="250" style="border:0;border-radius:12px" src="https://maps.google.com/maps?q='+lieu+',Senegal&output=embed"></iframe></div>';
+box.appendChild(d);
+}
+  function creerCourse(){
 let cl=document.getElementById('clientN').value;
 let d=document.getElementById('departN').value;
 let a=document.getElementById('arriveeN').value;
