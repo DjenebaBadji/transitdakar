@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit Dakar - Client</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<style>
+body{font-family:Arial;margin:10px;background:#f6f6f6}
+#map{height:320px;border-radius:12px}
+.card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.badge{background:#16a34a;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px}
+.btn{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:8px;text-decoration:none;color:#fff;background:#16a34a}
+.wa{background:#25D366}.maps{background:#2563eb}
+</style>
+</head>
+<body>
+<h2>🚕 Chauffeurs en direct</h2>
+<div id="map"></div>
+<div id="list">Chargement des chauffeurs...</div>
+
+<script>
+const URL_SHEET = "https://script.google.com/macros/s/AKfycbz_Mi3Ww6RhC_hGit6UXXcOJC5cnyYzTQx1OR8DO6j5RPMBUYa5Gogoiv8L2vpyZsUi/exec";
+var map = L.map('map').setView([14.7167,-17.4677], 11);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+var markers = [];
+
+function charger(){
+  fetch(URL_SHEET)
+  .then(r=>r.json())
+  .then(rows=>{
+    markers.forEach(m=>map.removeLayer(m)); markers=[];
+    var html="";
+    rows.slice(1).forEach(r=>{
+      var lat=parseFloat(r[11]), lng=parseFloat(r[12]);
+      if(!r[0]) return;
+      if(lat && lng){
+        var m=L.marker([lat,lng]).addTo(map).bindPopup("<b>"+r[1]+"</b><br>"+r[4]+" "+r[3]);
+        markers.push(m);
+      }
+      html += `<div class="card"><b>${r[1]}</b> <span class="badge">${r[6]||'DISPONIBLE'}</span><br>
+      🚗 ${r[4]||''} • ${r[3]||''} • ${r[0]}<br>🛣️ ${r[10]||''}<br>
+      <a class="btn" href="tel:${r[2]}">📞 Appeler</a>
+      <a class="btn wa" href="https://wa.me/221${r[2]}" target="_blank">💬 WhatsApp</a>
+      <a class="btn maps" href="https://www.google.com/maps?q=${lat},${lng}" target="_blank">📍 Voir exact</a></div>`;
+    });
+    document.getElementById('list').innerHTML = html || "Aucun chauffeur";
+  })
+  .catch(e=>document.getElementById('list').innerHTML="Erreur: "+e);
+}
+charger();
+setInterval(charger, 30000);
+</script>
+</body>
+</html>
