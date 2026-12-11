@@ -167,7 +167,10 @@ let traj=document.getElementById('trajetC').value;
 if(n==''||t==''||p==''){document.getElementById('msgC').innerText='Remplis nom, téléphone et plaque';return;}
 let code='CH-0'+Math.floor(100+Math.random()*900);
 document.getElementById('msgC').innerHTML='<div class="card"><b>✅ Inscrit !</b><br><span class="badge">'+code+'</span><br>Nom : '+n+'<br>Tél : '+t+'<br>Plaque : '+p+'<br>Voiture : '+v+'<br><br>Garde bien ton numéro '+code+', il ne change jamais.</div>';
-window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v+' - CNI:'+cni+' - Permis:'+perm+' - Trajet:'+traj),'_blank');
+let liste = JSON.parse(localStorage.getItem('chauffeurs')||'[]');
+liste.push({code:code, nom:n, tel:t, plaque:p, voiture:v, cni:cni, permis:perm, trajet:traj});
+localStorage.setItem('chauffeurs', JSON.stringify(liste));
+  window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v+' - CNI:'+cni+' - Permis:'+perm+' - Trajet:'+traj),'_blank');
 }
 function suivre(){
 let c=document.getElementById('codeS').value.toUpperCase().trim();
