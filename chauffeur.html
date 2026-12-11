@@ -10,14 +10,27 @@
 <label>Ta commune / ta zone (écris-la)</label><input id="commune" placeholder="Ex: Rufisque, Pikine, Touba, Mbour, Kaolack...">
 <label>Ton service</label><select id="service"><option>Taxi (dans ta commune)</option><option>Interurbain (entre villes)</option><option>Taxi + Interurbain (partout)</option><option>Livraison</option></select>
 <label>Disponibilité</label><select id="dispo"><option>Je suis DISPONIBLE</option><option>Je ne suis PAS disponible</option></select>
-<button onclick="inscrire()">✅ S'INSCRIRE</button><p id="msg" style="text-align:center;font-weight:bold"></p></div>
-<script>
+<button onclick="getPos()" style="width:100%;padding:12px;background:#FF9800;color:white;border:none;border-radius:8px;font-weight:bold;margin-bottom:10px">📍 Partager ma position</button>
+<p id="pos" style="text-align:center;font-weight:bold"></p>
+<input type="hidden" id="lat"><input type="hidden" id="lng"><button onclick="inscrire()">✅ S'INSCRIRE</button><p id="msg" style="text-align:center;font-weight:bold"></p></div>
+<script>var myLat="",myLng="";
+function getPos(){
+ document.getElementById('pos').innerText="Recherche de ta position...";
+ navigator.geolocation.getCurrentPosition(function(p){
+  myLat=p.coords.latitude; myLng=p.coords.longitude;
+  document.getElementById('lat').value=myLat;
+  document.getElementById('lng').value=myLng;
+  document.getElementById('pos').innerText="✅ Position OK !";
+ },function(e){
+  document.getElementById('pos').innerText="❌ Active ta localisation";
+ });
+}
 var URL_SHEET="https://script.google.com/macros/s/AKfycbzoLFh807wpfhPOAb7XGRweo1kQf0sjxKXrLPCiMqVfVbYsCfR30zFXZKPF5zjmnGOA/exec";
 function inscrire(){
  var nom=document.getElementById('nom').value; var tel=document.getElementById('tel').value; var plaque=document.getElementById('plaque').value; var voiture=document.getElementById('voiture').value; var region=document.getElementById('region').value; var commune=document.getElementById('commune').value; var service=document.getElementById('service').value; var dispo=document.getElementById('dispo').value;
  if(!nom||!tel){document.getElementById('msg').innerText="⚠️ Mets ton nom et ton téléphone";return;}
  var mat="CH-"+Math.floor(100+Math.random()*900);
- var url=URL_SHEET+"?action=inscrire&matricule="+encodeURIComponent(mat)+"&nom="+encodeURIComponent(nom)+"&tel="+encodeURIComponent(tel)+"&plaque="+encodeURIComponent(plaque)+"&voiture="+encodeURIComponent(voiture)+"&service="+encodeURIComponent(service+" - "+region+" - "+commune)+"&dispo="+encodeURIComponent(dispo);
+ var url=URL_SHEET+"?action=inscrire&matricule="+encodeURIComponent(mat)+"&nom="+encodeURIComponent(nom)+"&tel="+encodeURIComponent(tel)+"&plaque="+encodeURIComponent(plaque)+"&voiture="+encodeURIComponent(voiture)+"&service="+encodeURIComponent(service+" - "+region+" - "+commune)+"&dispo="+encodeURIComponent(dispo)+"&lat="+myLat+"&lng="+myLng;
  document.getElementById('msg').innerText="Envoi...";
  fetch(url).then(r=>r.text()).then(t=>{document.getElementById('msg').innerText="✅ Inscrit ! Ton matricule : "+mat+" | Commune : "+commune;}).catch(e=>{document.getElementById('msg').innerText="✅ Inscrit ! Ton matricule : "+mat;});
 }
