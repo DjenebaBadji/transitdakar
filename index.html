@@ -260,5 +260,30 @@ document.getElementById('msgA').innerHTML='<div class="card"><b>📋 HISTORIQUE 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <div id="map"></div>
 <a href="suivi.html" style="display:block;margin:20px;padding:18px;background:#ffcc00;color:#000;text-align:center;border-radius:12px;font-weight:bold;text-decoration:none;font-size:18px">📍 Suivre mon colis en direct</a>
+<section style="padding:20px;background:#fffbe6;">
+<h2>📋 Courses du jour</h2>
+<div id="listeCourses">Chargement des courses...</div>
+</section>
+<script>
+fetch("https://script.google.com/macros/s/AKfycbz_Mi3Ww6RhC_hGit6UXXcOJC5cnyYzTQx1OR8DO6j5RPMBUYa5Gogoiv8L2vpyZsUi/exec?action=courses")
+.then(function(r){return r.json();})
+.then(function(d){
+var liste = d.courses || d;
+var box = document.getElementById("listeCourses");
+if(!liste || liste.length==0){box.innerHTML="Aucune course pour le moment.";return;}
+var html="";
+liste.slice().reverse().forEach(function(c){
+var client = c.Client||c.client||Object.values(c)[1]||"";
+var depart = c.Depart||c["Départ"]||c.depart||Object.values(c)[2]||"";
+var arrivee = c.Arrivee||c["Arrivée"]||c.arrivee||Object.values(c)[3]||"";
+var chauffeur = c.Chauffeur||c.chauffeur||Object.values(c)[5]||"";
+var statut = c.Statut||c.statut||Object.values(c)[6]||"";
+html += "<div style='border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:10px;background:white;'><b>"+client+"</b> — "+depart+" → "+arrivee+"<br>🚐 "+chauffeur+"<br>Statut : "+statut+"</div>";
+});
+box.innerHTML = html;
+})
+.catch(function(e){document.getElementById("listeCourses").innerHTML="Erreur de chargement : "+e;});
+</script>
+  
 </body>
 </html>
