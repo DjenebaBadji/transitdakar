@@ -115,6 +115,11 @@ function calc(){
   <input id="cniC" placeholder="Numéro CNI - ex: 1 234 567 890">
 <input id="permisC" placeholder="Numéro Permis - ex: DK-123456">
 <input id="trajetC" placeholder="Trajet habituel - ex: Dakar - Saint-Louis">
+<select id="statutChauffeur" style="width:100%;padding:10px;margin-top:5px;">
+  <option value="Libre">🟢 Libre - je peux prendre des courses</option>
+  <option value="Occupe">🔴 Occupé - ne m'envoie pas de course</option>
+</select>
+  
 <input id="photoC" type="file" accept="image/*"onchange="apercut(this)">
 <img id="apercuPhoto" style="display:none;width:100%;max-width:300px;margin-top:10px;border-radius:12px;border:2px solid #00c853">
 <div id="nomPhoto" style="font-size:13px;color:#555;margin-top:5px"></div>
@@ -188,7 +193,7 @@ let liste = JSON.parse(localStorage.getItem('chauffeurs')||'[]');
 liste.push({code:code, nom:n, tel:t, plaque:p, voiture:v, cni:cni, permis:perm, trajet:traj});
 localStorage.setItem('chauffeurs', JSON.stringify(liste));
   fetch("https://script.google.com/macros/s/AKfycbzoLFh807wpfhPOAb7XGRweo1kQf0sjxKXrLPCiMqVfVbYsCfR30zFXZKPF5zjmnGOA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({matricule:code,nom:n,tel:t,plaque:p,voiture:v,service:traj,dispo:"En attente",cni:cni,permis:perm,trajet:traj})});
-  window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v+' - CNI:'+cni+' - Permis:'+perm+' - Trajet:'+traj),'_blank');
+  window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+'+ ' - Statut: ' + document.getElementById('statutChauffeur').value + ' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v+' - CNI:'+cni+' - Permis:'+perm+' - Trajet:'+traj),'_blank');
 }
 function suivre(){
 let c=document.getElementById('codeS').value.toUpperCase().trim();
