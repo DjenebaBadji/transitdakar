@@ -192,7 +192,7 @@ document.getElementById('msgC').innerHTML='<div class="card"><b>✅ Inscrit !</b
 let liste = JSON.parse(localStorage.getItem('chauffeurs')||'[]');
 liste.push({code:code, nom:n, tel:t, plaque:p, voiture:v, cni:cni, permis:perm, trajet:traj,statut:document.getElementById('statutChauffeur').value});
 localStorage.setItem('chauffeurs', JSON.stringify(liste));
-fetch("https://script.google.com/macros/s/AKfycbzoLFh807wpfhPOAb7XGRweo1kQf0sjxLXrLPCiMqVFbVYsCfR30zFXZKPF5zjnnGOA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({matricule:code,nom:n,tel:t,plaque:p,voiture:v,service:traj,dispo:"En attente",cni:cni,permis:perm,trajet:traj})});
+fetch("https://script.google.com/macros/s/AKfycbzoLFh807wpfhPOAb7XGRweo1kQf0sjxLXrLPCiMqVFbVYsCfR30zFXZKPF5zjnnGOA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({matricule:code,nom:n,tel:t,plaque:p,voiture:v,service:traj,dispo:document.getElementById('statutChauffeur').value,cni:cni,permis:perm,trajet:traj})});
 window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVEAU CHAUFFEUR '+code+' - '+n+' - Statut: '+document.getElementById('statutChauffeur').value+' - Tel: '+t+' - Plaque: '+p+' - Voiture: '+v+' - CNI:'+cni+' - Permis:'+perm+' - Trajet:'+traj),'_blank');
   
   }
