@@ -230,6 +230,7 @@ let listeChauffeurs=JSON.parse(localStorage.getItem('chauffeurs')||'[]');let chT
 let now=new Date().toLocaleString('fr-FR');
 document.getElementById('msgN').innerHTML='<div class="card"><b>✅ Fiche créée : '+num+'</b><br>Date : '+now+'<br>Client : '+cl+'<br>Départ : '+d+'<br>Arrivée : '+a+'<br>Chauffeur : '+ch+'<br><br>Enregistrée. En cas de problème, ce chauffeur est responsable.</div>';
 window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVELLE COURSE '+num+' - Client: '+cl+' - De: '+d+' à: '+a+' - Chauffeur: '+ch+' - Date: '+now+(colis?' - Colis: '+colis:'')),'_blank');
+fetch('https://script.google.com/macros/s/AKfycbz_Mi3Ww6RhC_hGit6UXXcOJC5cnyYzTQx1OR8DO6j5RPMBUYa5Gogoiv8L2vpyZsUi/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'course',date:now,code:num,client:cl,depart:d,arrivee:a,chauffeur:ch,colis:colis})});    
 }
 function admin(){
 let p=document.getElementById('pass').value;
