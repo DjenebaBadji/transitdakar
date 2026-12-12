@@ -142,6 +142,7 @@ function calc(){
 <input id="clientN" placeholder="Nom du client">
 <input id="departN" placeholder="Adresse départ">
 <input id="arriveeN" placeholder="Adresse arrivée">
+  <input id="colisN" placeholder="Colis (si colis) : description, destinataire, téléphone">
 <select id="chauffeurN">
 <option value="">Choisir chauffeur</option>
 <option value="CH-001 - Moussa Diallo - DK-1234-AA">CH-001 - Moussa Diallo - DK-1234-AA</option>
@@ -219,6 +220,7 @@ box.innerHTML+=d.innerHTML;
 }
   function creerCourse(){
 let cl=document.getElementById('clientN').value;
+    let colis=document.getElementById('colisN').value;
 let d=document.getElementById('departN').value;
 let a=document.getElementById('arriveeN').value;
 let ch=document.getElementById('chauffeurN').value;
@@ -227,7 +229,7 @@ let listeChauffeurs=JSON.parse(localStorage.getItem('chauffeurs')||'[]');let chT
     let num='TAXE-2026-0'+Math.floor(100+Math.random()*900);
 let now=new Date().toLocaleString('fr-FR');
 document.getElementById('msgN').innerHTML='<div class="card"><b>✅ Fiche créée : '+num+'</b><br>Date : '+now+'<br>Client : '+cl+'<br>Départ : '+d+'<br>Arrivée : '+a+'<br>Chauffeur : '+ch+'<br><br>Enregistrée. En cas de problème, ce chauffeur est responsable.</div>';
-window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVELLE COURSE '+num+' - Client: '+cl+' - De: '+d+' à: '+a+' - Chauffeur: '+ch+' - Date: '+now),'_blank');
+window.open('https://wa.me/221774713094?text='+encodeURIComponent('NOUVELLE COURSE '+num+' - Client: '+cl+' - De: '+d+' à: '+a+' - Chauffeur: '+ch+' - Date: '+now+(colis?' - Colis: '+colis:'')),'_blank');
 }
 function admin(){
 let p=document.getElementById('pass').value;
