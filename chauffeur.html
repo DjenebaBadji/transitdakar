@@ -7,6 +7,11 @@
 <input id="quartier" placeholder="Quartier - ex: Yeumbeul">
 <input id="cni" placeholder="Numéro CNI - ex: 1 234 567 890">
 <input id="permis" placeholder="Numéro Permis - ex: DK-123456">
+ <input id="pin" type="password" maxlength="4" placeholder="Code PIN secret (4 chiffres)">
+<input id="codeCH" placeholder="Connexion : ton code CH-xxx - ex: CH-0223">
+<button onclick="connecter()" style="background:#2563eb;color:white;width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;margin-top:10px;">
+🔑 Se connecter avec CH + PIN
+</button>
 <input id="trajet" placeholder="Trajet habituel - ex: Dakar - Saint-Louis">
 <label>Disponibilité</label>
 <select id="dispo"><option>Je suis DISPONIBLE</option><option>Je ne suis PAS disponible</option></select>
@@ -48,4 +53,16 @@ function inscrire(){
  fetch(URL_SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).then(()=>{
   document.getElementById('msg').innerText="✅ Inscrit ! Ton matricule : "+mat;
  }).catch(e=>{document.getElementById('msg').innerText="Erreur, réessaie";});
-}</script></body></html>
+}
+function connecter(){
+  let code=document.getElementById('codeCH').value.trim().toUpperCase();
+  let pin=document.getElementById('pin').value.trim();
+  let liste=JSON.parse(localStorage.getItem('chauffeurs')||'[]');
+  let ch=liste.find(c=>c.code===code && c.pin===pin);
+  if(ch){
+    alert('✅ Bienvenue '+ch.nom+' !\nTon code : '+ch.code+'\nVoiture : '+ch.voiture);
+  } else {
+    alert('❌ CH ou PIN incorrect !');
+  }
+}
+</script></body></html>
