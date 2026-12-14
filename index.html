@@ -191,6 +191,9 @@ let v=document.getElementById('voitureC').value;
 let perm=document.getElementById('permisC').value;
 let traj=document.getElementById('trajetC').value;
 if(n==''||t==''||p==''){document.getElementById('msgC').innerText='Remplis nom, téléphone et plaque';return;}
+    let listeEx = JSON.parse(localStorage.getItem('chauffeurs')||'[]');
+let deja = listeEx.find(c=>c.tel===t);
+if(deja){document.getElementById('msgC').innerHTML='<div class="card"><b>⚠️ Tu es déjà inscrit !</b><br>Ton code : <span class="badge">'+deja.code+'</span><br>Utilise le bouton bleu Connexion Chauffeur</div>';return;}
 let code='CH-0'+Math.floor(100+Math.random()*900);
 document.getElementById('msgC').innerHTML='<div class="card"><b>✅ Inscrit !</b><br><span class="badge">'+code+'</span><br>Nom : '+n+'<br>Tél : '+t+'<br>Plaque : '+p+'<br>Voiture : '+v+'<br><br>Garde bien ton numéro '+code+', il ne change jamais.</div>';
 let liste = JSON.parse(localStorage.getItem('chauffeurs')||'[]');
