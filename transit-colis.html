@@ -11,7 +11,8 @@ h1{color:#0F2A44;text-align:center}
 input,select{width:100%;padding:12px;margin:8px 0;border:2px solid #FFE1C2;border-radius:12px}
 button{width:100%;padding:14px;background:#FF7A00;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
 .result{background:#FFF1E0;padding:15px;border-radius:12px;margin-top:15px;text-align:center;font-weight:bold}
-.admin{background:#0F2A44;color:white}
+.admin{background:#0F2A44}
+.geo{background:#0F2A44}
 </style>
 </head>
 <body>
@@ -19,84 +20,63 @@ button{width:100%;padding:14px;background:#FF7A00;color:white;border:none;border
 <div class="badge">Par Djeneba</div>
 <h1>TRANSIT DAKAR COLIS 📦</h1>
 <p style="text-align:center">Envoi de colis rapide partout au Sénégal</p>
-
 <label>Ville de départ</label>
-<select id="depart">
-<option>Dakar</option><option>Thiès</option><option>Kaolack</option><option>Touba</option>
-</select>
-
+<select id="depart"><option>Dakar</option><option>Thiès</option><option>Kaolack</option><option>Touba</option></select>
 <label>Ville d'arrivée</label>
-<select id="arrivee">
-<option>Kaolack</option><option>Thiès</option><option>Touba</option><option>Saint-Louis</option><option>Ziguinchor</option>
-</select>
-
+<select id="arrivee"><option>Kaolack</option><option>Thiès</option><option>Touba</option><option>Saint-Louis</option><option>Ziguinchor</option></select>
 <label>Poids (kg)</label>
 <input type="number" id="poids" value="10">
-
 <label>Ton nom</label>
 <input type="text" id="nom" placeholder="Ex: Fatou">
-
 <label>Ton numéro</label>
 <input type="text" id="tel" placeholder="Ex: 77 000 00 00">
-
 <button onclick="envoyer()">Envoyer mon colis</button>
-
+<button class="geo" onclick="geo()">📍 Voir sur la carte</button>
+<button class="geo" onclick="maposition()">📍 Ma position</button>
 <div id="resultat" class="result">Ton prix va s'afficher ici</div>
-
+<div id="position" class="result">Ta position va s'afficher ici</div>
 <hr>
 <h3>Suivre mon colis</h3>
 <input type="text" id="suivi" placeholder="Ex: COLIS-2026-001">
 <button onclick="suivre()">Suivre</button>
 <div id="suiviResult" class="result">Entre ton numéro de suivi</div>
-
 <button onclick="devenir()">🚚 Devenir Livreur - Obtenir LIV-xxx</button>
 <button onclick="historique()">📋 Historique Admin - Toi seul</button>
 <a href="https://wa.me/221774713094" target="_blank"><button style="background:#25D366">💬 WhatsApp Centrale - 77 471 30 94</button></a>
 <button onclick="paiement()">💳 Paiement : Orange Money / Wave : 77 471 30 94</button>
 <div id="historiqueResult" class="result">Historique vide</div>
 <div id="paiementResult" class="result">Paiement Orange Money / Wave</div>
-  <button class="admin" onclick="admin()">🔒 Admin - Par Djeneba</button>
+<button class="admin" onclick="admin()">🔒 Admin - Par Djeneba</button>
 <div id="adminResult"></div>
 </div>
-  
-  <script>
+<script>
 let colis = JSON.parse(localStorage.getItem('colisDjeneba') || '[]');
 function envoyer(){
-  let d=document.getElementById('depart').value;
-  let a=document.getElementById('arrivee').value;
-  let p=parseInt(document.getElementById('poids').value) || 0;
-  let nom=document.getElementById('nom').value || 'Client';
-  let prix=p*400;
-  let numero='COLIS-2026-'+String(colis.length+1).padStart(3,'0');
-  let nouveau={numero:numero,nom:nom,depart:d,arrivee:a,poids:p,prix:prix,statut:'En attente'};
-  colis.push(nouveau);
-  localStorage.setItem('colisDjeneba',JSON.stringify(colis));
-  document.getElementById('resultat').innerHTML = numero + '<br>' + d + ' -> ' + a + '<br>' + p + ' kg = ' + prix + ' FCFA<br>Statut: En attente';
+let d=document.getElementById('depart').value;
+let a=document.getElementById('arrivee').value;
+let p=parseInt(document.getElementById('poids').value) || 0;
+let nom=document.getElementById('nom').value || 'Client';
+let prix=p*400;
+let numero='COLIS-2026-'+String(colis.length+1).padStart(3,'0');
+colis.push({numero:numero,nom:nom,depart:d,arrivee:a,poids:p,prix:prix,statut:'En attente'});
+localStorage.setItem('colisDjeneba',JSON.stringify(colis));
+document.getElementById('resultat').innerHTML=numero+'<br>'+d+' -> '+a+'<br>'+p+' kg = '+prix+' FCFA<br>Statut: En attente';
 }
 function suivre(){
-  let code=document.getElementById('suivi').value;
-  let trouve=colis.find(c=>c.numero==code);
-  if(trouve){
-    document.getElementById('suiviResult').innerHTML = trouve.numero + '<br>' + trouve.depart + ' -> ' + trouve.arrivee + '<br>Statut: ' + trouve.statut;
-  } else {
-    document.getElementById('suiviResult').innerHTML = 'Numéro pas trouvé. Envoie d\'abord un colis.';
-  }
+let code=document.getElementById('suivi').value;
+let t=colis.find(c=>c.numero==code);
+if(t){document.getElementById('suiviResult').innerHTML=t.numero+'<br>'+t.depart+' -> '+t.arrivee+'<br>Statut: '+t.statut;}else{document.getElementById('suiviResult').innerHTML='Pas trouvé';}
 }
-function admin(){
-  let code=prompt('Code Admin de Djeneba:');
-  if(code=='ADMIN2026'){
-    let txt='<h3>Liste des colis</h3>';
-    colis.forEach((c,i)=>{
-      txt+= c.numero+' | '+c.nom+' | '+c.depart+'->'+c.arrivee+' | '+c.prix+' FCFA | '+c.statut+' <button onclick="valider('+i+')">Valider / Livrer</button><br><br>';
-    });
-    document.getElementById('adminResult').innerHTML=txt || 'Aucun colis pour le moment';
-  } else { alert('Mauvais code'); }
+function geo(){
+let d=document.getElementById('depart').value;
+let a=document.getElementById('arrivee').value;
+window.open('https://www.google.com/maps/dir/'+d+'/'+a,'_blank');
 }
-function valider(i){
-  colis[i].statut = colis[i].statut=='En attente' ? 'En route 🚚' : 'Livré ✅';
-  localStorage.setItem('colisDjeneba',JSON.stringify(colis));
-  alert('Mis à jour: '+colis[i].statut);
-  admin();
+function maposition(){
+navigator.geolocation.getCurrentPosition(function(pos){
+let lat=pos.coords.latitude; let lon=pos.coords.longitude;
+document.getElementById('position').innerHTML='Position: '+lat.toFixed(4)+','+lon.toFixed(4)+'<br><a href="https://www.google.com/maps?q='+lat+','+lon+'" target="_blank">Voir sur la carte</a>';
+},function(){alert('Active ta localisation');});
 }
 function devenir(){
 let nom=prompt('Ton nom de livreur:');
@@ -106,17 +86,29 @@ alert('Bravo '+nom+' ! Ton numéro: '+numero);
 document.getElementById('historiqueResult').innerHTML='Nouveau livreur: '+nom+'<br>'+numero;
 }
 function historique(){
-let code=prompt('Code Admin de Djeneba:');
+let code=prompt('Code Admin:');
 if(code=='ADMIN2026'){
 let txt='Historique:<br>';
-colis.forEach(c=>{ txt+=c.numero+' | '+c.nom+' | '+c.statut+'<br>'; });
-document.getElementById('historiqueResult').innerHTML=txt;
-} else {alert('Mauvais code');}
+colis.forEach(c=>{txt+=c.numero+' | '+c.nom+' | '+c.statut+'<br>';});
+document.getElementById('historiqueResult').innerHTML=txt||'Aucun colis';
+}else{alert('Mauvais code');}
 }
 function paiement(){
 document.getElementById('paiementResult').innerHTML='Paie Orange Money / Wave au 77 471 30 94';
 }
-  
-  </script>
+function admin(){
+let code=prompt('Code Admin de Djeneba:');
+if(code=='ADMIN2026'){
+let txt='<h3>Liste des colis</h3>';
+colis.forEach((c,i)=>{txt+=c.numero+' | '+c.nom+' | '+c.depart+'->'+c.arrivee+' | '+c.prix+' FCFA | '+c.statut+' <button onclick="valider('+i+')">Valider / Livrer</button><br><br>';});
+document.getElementById('adminResult').innerHTML=txt||'Aucun colis';
+}else{alert('Mauvais code');}
+}
+function valider(i){
+colis[i].statut=colis[i].statut=='En attente'?'En route':'Livré';
+localStorage.setItem('colisDjeneba',JSON.stringify(colis));
+alert(colis[i].statut); admin();
+}
+</script>
 </body>
 </html>
