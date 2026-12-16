@@ -58,25 +58,8 @@ button{width:100%;padding:14px;background:#FF7A00;color:white;border:none;border
   <button class="admin" onclick="admin()">🔒 Admin - Par Djeneba</button>
 <div id="adminResult"></div>
 </div>
-<script>
-  function devenir(){
-let nom=prompt('Ton nom de livreur:');
-if(!nom) return;
-let numero='LIV-2026-'+Math.floor(100+Math.random()*900);
-alert('Bravo '+nom+' ! Ton numéro de livreur: '+numero);
-document.getElementById('historiqueResult').innerHTML='Nouveau livreur: '+nom+'<br>'+numero;
-}
-function historique(){
-let code=prompt('Code Admin de Djeneba:');
-if(code=='ADMIN2026'){
-let txt='Historique des colis:<br>';
-colis.forEach(c=>{ txt+=c.numero+' | '+c.nom+' | '+c.statut+'<br>'; });
-document.getElementById('historiqueResult').innerHTML=txt || 'Aucun colis';
-} else {alert('Mauvais code');}
-}
-function paiement(){
-document.getElementById('paiementResult').innerHTML='Paie avec Orange Money / Wave au 77 471 30 94<br>Après paiement, envoie la capture sur WhatsApp 💬';
-}<script>
+  
+  <script>
 let colis = JSON.parse(localStorage.getItem('colisDjeneba') || '[]');
 function envoyer(){
   let d=document.getElementById('depart').value;
@@ -115,6 +98,25 @@ function valider(i){
   alert('Mis à jour: '+colis[i].statut);
   admin();
 }
-</script>
+function devenir(){
+let nom=prompt('Ton nom de livreur:');
+if(!nom) return;
+let numero='LIV-2026-'+Math.floor(100+Math.random()*900);
+alert('Bravo '+nom+' ! Ton numéro: '+numero);
+document.getElementById('historiqueResult').innerHTML='Nouveau livreur: '+nom+'<br>'+numero;
+}
+function historique(){
+let code=prompt('Code Admin de Djeneba:');
+if(code=='ADMIN2026'){
+let txt='Historique:<br>';
+colis.forEach(c=>{ txt+=c.numero+' | '+c.nom+' | '+c.statut+'<br>'; });
+document.getElementById('historiqueResult').innerHTML=txt;
+} else {alert('Mauvais code');}
+}
+function paiement(){
+document.getElementById('paiementResult').innerHTML='Paie Orange Money / Wave au 77 471 30 94';
+}
+  
+  </script>
 </body>
 </html>
