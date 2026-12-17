@@ -40,7 +40,22 @@ button{width:100%;padding:14px;background:#FF7A00;color:white;border:none;border
 <input type="text" id="suivi" placeholder="Ex: COLIS-2026-001">
 <button onclick="suivre()">Suivre</button>
 <div id="suiviResult" class="result">Entre ton numéro de suivi</div>
-<button onclick="devenir()">🚚 Devenir Livreur - Obtenir LIV-xxx</button>
+<h3>🚚 Devenir Livreur Colis</h3>
+<p>Tu auras un numéro unique qui ne change jamais</p>
+<input type="text" id="lnom" placeholder="Nom complet - ex: Moussa Diallo">
+<input type="text" id="ltel" placeholder="Téléphone - ex: 77 471 30 94">
+<input type="text" id="lplaque" placeholder="Plaque véhicule - ex: DK-1234 AA">
+<input type="text" id="lvehicule" placeholder="Voiture / Moto - ex: Moto Honda">
+<input type="text" id="lquartier" placeholder="Quartier - ex: Yeumbeul">
+<input type="text" id="lcni" placeholder="Numéro CNI - ex: 1 234 567 890">
+<input type="text" id="lpermis" placeholder="Numéro Permis - ex: DK-123456">
+<input type="text" id="lpin" placeholder="Code PIN secret (4 chiffres) - ex: 1234">
+<input type="text" id="ltrajet" placeholder="Trajet habituel - ex: Dakar - Saint-Louis">
+<select id="ldispo"><option>Libre - je peux prendre des colis</option><option>Occupé</option></select>
+<input type="file" id="lphoto">
+<button onclick="inscrireLivreur()">S'inscrire et obtenir LIV-xxx</button>
+<button onclick="connexionLivreur()">Connexion Livreur - J'ai déjà mon LIV-xxx</button>
+<div id="livreurResult" class="result">Ta fiche livreur va s'afficher ici</div>
 <button onclick="historique()">📋 Historique Admin - Toi seul</button>
 <a href="https://wa.me/221774713094" target="_blank"><button style="background:#25D366">💬 WhatsApp Centrale - 77 471 30 94</button></a>
 <button onclick="paiement()">💳 Paiement : Orange Money / Wave : 77 471 30 94</button>
@@ -109,6 +124,38 @@ colis[i].statut=colis[i].statut=='En attente'?'En route':'Livré';
 localStorage.setItem('colisDjeneba',JSON.stringify(colis));
 alert(colis[i].statut); admin();
 }
+function inscrireLivreur(){
+let nom=document.getElementById('lnom').value;
+let tel=document.getElementById('ltel').value;
+let pin=document.getElementById('lpin').value;
+if(!nom || !tel || pin.length<4){
+alert('Remplis Nom, Telephone et PIN 4 chiffres');
+return;
+}
+let numero='LIV-2026-'+Math.floor(100+Math.random()*900);
+let fiche='🚚 '+numero+'<br>'+nom;
+fiche+='<br>Tel: '+tel;
+fiche+='<br>Plaque: '+document.getElementById('lplaque').value;
+fiche+='<br>Vehicule: '+document.getElementById('lvehicule').value;
+fiche+='<br>Quartier: '+document.getElementById('lquartier').value;
+fiche+='<br>CNI: '+document.getElementById('lcni').value;
+fiche+='<br>Trajet: '+document.getElementById('ltrajet').value;
+fiche+='<br>'+document.getElementById('ldispo').value;
+document.getElementById('livreurResult').innerHTML=fiche;
+alert('Bravo '+nom+' ! Ton numero: '+numero);
+localStorage.setItem('livreur_'+numero,JSON.stringify({nom:nom,tel:tel,pin:pin,fiche:fiche}));
+}
+function connexionLivreur(){
+let numero=prompt('Ton numero LIV-xxx:');
+let pin=prompt('Ton PIN 4 chiffres:');
+let data=JSON.parse(localStorage.getItem('livreur_'+numero)||'null');
+if(data && data.pin==pin){
+document.getElementById('livreurResult').innerHTML=data.fiche;
+}else{
+alert('Numero ou PIN faux');
+}
+}
+  
 </script>
 </body>
 </html>
