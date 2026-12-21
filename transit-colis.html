@@ -90,7 +90,7 @@ window.open('https://www.google.com/maps/dir/'+d+'/'+a,'_blank');
 function maposition(){
 navigator.geolocation.getCurrentPosition(function(pos){
 let lat=pos.coords.latitude; let lon=pos.coords.longitude;
-document.getElementById('position').innerHTML='Position: '+lat.toFixed(4)+','+lon.toFixed(4)+'<br><a href="https://www.google.com/maps?q='+lat+','+lon+'" target="_blank">Voir sur la carte</a>';
+window.open('https://www.google.com/maps?q='+lat+','+lon,'_blank');
 },function(){alert('Active ta localisation');});
 }
 function devenir(){
