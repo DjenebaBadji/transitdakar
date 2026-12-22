@@ -157,5 +157,77 @@ alert('Numero ou PIN faux');
 }
   
 </script>
+<!-- COMPTEUR 3 LIVRAISONS - MOTO / VOITURE -->
+<div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
+<p><b>🛵🚗 Espace Chauffeur</b></p>
+
+<label>Tu conduis quoi ?</label><br>
+<select id="vehicule" onchange="changerVehicule()" style="padding:10px;border-radius:10px;width:80%;margin:5px;">
+<option value="moto">Moto - 500 F / livraison</option>
+<option value="voiture">Voiture - 1000 F / livraison</option>
+</select>
+
+<p id="texteCompteur" style="font-weight:bold;">Livraisons faites : 0 / 3</p>
+<p id="texteAPayer">À payer à la centrale : 0 F</p>
+
+<button onclick="faireLivraison()" style="background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;">✅ Livraison terminée</button>
+<br><br>
+<button onclick="payerCentrale()" id="btnPayer" style="display:none;background:#f59e0b;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;">💰 Payer la centrale</button>
+<p id="texteBloque" style="color:red;font-weight:bold;"></p>
+</div>
+
+<script>
+let nb = parseInt(localStorage.getItem('nbLivraisons')) || 0;
+let vehicule = localStorage.getItem('vehicule') || 'moto';
+document.getElementById('vehicule').value = vehicule;
+
+function montantParLivraison(){
+  if(vehicule == 'moto') return 500;
+  return 1000;
+}
+
+function montantTotal(){
+  return nb * montantParLivraison();
+}
+
+function afficher(){
+  document.getElementById('texteCompteur').innerText = 'Livraisons faites : ' + nb + ' / 3';
+  document.getElementById('texteAPayer').innerText = 'À payer à la centrale : ' + montantTotal() + ' F';
+  if(nb >= 3){
+    document.getElementById('texteBloque').innerText = '⛔ Tu as fait 3 livraisons. Paie la centrale pour continuer.';
+    document.getElementById('btnPayer').style.display = 'inline-block';
+  } else {
+    document.getElementById('texteBloque').innerText = '';
+    document.getElementById('btnPayer').style.display = 'none';
+  }
+}
+
+function changerVehicule(){
+  vehicule = document.getElementById('vehicule').value;
+  localStorage.setItem('vehicule', vehicule);
+  afficher();
+}
+
+function faireLivraison(){
+  if(nb >= 3){
+    alert('Tu dois d’abord payer la centrale pour continuer !');
+    return;
+  }
+  nb = nb + 1;
+  localStorage.setItem('nbLivraisons', nb);
+  afficher();
+  alert('Bravo ! Livraison ' + nb + ' / 3 enregistrée');
+}
+
+function payerCentrale(){
+  // ICI TU METS TON LIEN WAVE BUSINESS À TOI, LA CENTRALE
+  // Exemple : https://pay.wave.com/m/ton-nom/1500
+  let lienCentrale = 'TON_LIEN_WAVE_CENTRALE';
+  window.open(lienCentrale, '_blank');
+  alert('Après avoir payé, envoie-moi la capture sur WhatsApp pour que je te débloque.');
+}
+
+afficher();
+</script>
 </body>
 </html>
