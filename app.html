@@ -141,13 +141,36 @@ function verifierCodeWA(){
   else { res.innerText='❌ Mauvais code ! Ne donne PAS le colis.'; res.style.color='red'; }
 }
 function inscrireLivreur(){
-  let nom=document.getElementById('livNom').value;
-  if(!nom){ alert('Remplis ton nom stp'); return; }
-  let liv='LIV-'+Math.floor(100+Math.random()*900);
-  document.getElementById('texteLivreur').innerText='Bienvenue '+nom+' ! Ton code est : '+liv;
-  alert('Ton code livreur est : '+liv);
+  let dejaInscrit = localStorage.getItem('livreurCode');
+  if(dejaInscrit){
+    alert('Tu es déjà inscrit ! Ton numéro est : ' + dejaInscrit + '. Tu ne peux pas changer de numéro.');
+    document.getElementById('texteLivreur').innerText = 'Tu es déjà inscrit. Ton numéro est : ' + dejaInscrit;
+    bloquerFormulaireLivreur();
+    return;
+  }
+  let nom = document.getElementById('livNom').value;
+  let tel = document.getElementById('livTel').value;
+  if(!nom || !tel){ alert('Remplis ton nom et ton téléphone stp'); return; }
+  let liv = 'LIV-' + Math.floor(100 + Math.random() * 900);
+  localStorage.setItem('livreurCode', liv);
+  localStorage.setItem('livreurNom', nom);
+  localStorage.setItem('livreurTel', tel);
+  document.getElementById('texteLivreur').innerText = 'Bienvenue ' + nom + ' ! Ton numéro à vie est : ' + liv + '. Garde-le bien, tu ne pourras plus le changer.';
+  alert('Félicitations ! Ton numéro à vie est : ' + liv + '. Note-le bien, tu ne pourras plus le changer.');
+  bloquerFormulaireLivreur();
 }
-let nb=parseInt(localStorage.getItem('nbLivraisons'))||0;
+function bloquerFormulaireLivreur(){
+  let champs = ['livNom','livTel','livPlaque','livVehicule','livQuartier','livCNI','livPermis','livPin','livTrajet','livDispo'];
+  champs.forEach(function(id){ let el = document.getElementById(id); if(el) el.disabled = true; });
+}
+window.addEventListener('load', function(){
+  let deja = localStorage.getItem('livreurCode');
+  if(deja){
+    document.getElementById('texteLivreur').innerText = 'Tu es déjà inscrit. Ton numéro à vie est : ' + deja;
+    bloquerFormulaireLivreur();
+  }
+});
+  let nb=parseInt(localStorage.getItem('nbLivraisons'))||0;
 let vehicule=localStorage.getItem('vehicule')||'moto';
 document.getElementById('vehicule').value=vehicule;
 function montantParLivraison(){ return vehicule=='moto'?500:1000; }
