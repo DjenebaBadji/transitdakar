@@ -57,16 +57,8 @@ input, select { width:100%; padding:12px; margin:5px 0; border:1px solid #f0abfc
 
 <!-- PAGE SUIVRE + CODE SECRET -->
 <div id="page-suivre" class="page">
-<div class="card"><h2>🔍 Suivre mon colis</h2><input id="codeSuivi" placeholder="Ex : COLIS-2026-001"><button class="btn btn-rose"onclick="suivreColis()">Suivre</button>
-  <p id="texteSuivi" style="text-align:center;font-weight:bold;margin:10px 0;"></p>
-<div id="blocCarte" style="display:none;text-align:center;">
-<p style="font-size:13px;">📍 Trajet de ton colis :</p>
-<iframe id="carteColis" width="100%" height="250" style="border:0;border-radius:15px;" src="https://www.google.com/maps?q=Dakar%20Kaolack&output=embed"></iframe>
-<br><br>
-<a href="https://www.google.com/maps/dir/Dakar/Kaolack" target="_blank" class="btn btn-blanc">🗺️ Ouvrir le trajet sur la carte</a>
-<a href="https://wa.me/221774713094?text=Bonjour, je veux la position en direct de mon colis" target="_blank" class="btn btn-vert">📱 Demander la position en direct au chauffeur</a>
-</div>
-<div class="card"><h2>🔐 Code secret du colis</h2><p class="small">Ne donne ce code qu'au vrai chauffeur devant toi.</p>
+<div class="card"><h2>🔍 Suivre mon colis</h2><input id="codeSuivi" placeholder="Ex : COLIS-2026-001"><button class="btn btn-rose"onclick="alert('Suivi : Ton colis est en cours de livraison. Pour suivre en direct, appelle le 77 471 30 94')"
+ <div class="card"><h2>🔐 Code secret du colis</h2><p class="small">Ne donne ce code qu'au vrai chauffeur devant toi.</p>
 <button class="btn btn-rose" onclick="creerCodeWA()">Créer mon code secret</button>
 <p id="monCodeWA" style="text-align:center;font-size:22px;font-weight:bold;color:#ec4899;"></p>
 <a id="btnWA" href="#" target="_blank" class="btn btn-vert" style="display:none;">📱 Envoyer le code sur WhatsApp</a>
@@ -192,12 +184,7 @@ function changerVehicule(){ vehicule=document.getElementById('vehicule').value; 
 function faireLivraison(){ if(nb>=3){ alert('Tu dois d’abord payer la centrale !'); return; } nb++; localStorage.setItem('nbLivraisons',nb); afficher(); alert('Bravo ! Livraison '+nb+' / 3'); }
 function payerCentrale(){ window.open('https://wa.me/221774713094?text='+encodeURIComponent('Bonjour, je veux payer la centrale. J’ai fait 3 livraisons.'),'_blank'); alert('Après avoir payé, envoie la capture sur WhatsApp pour être débloqué.'); }
 calculerPrix(); afficher();
-  function suivreColis(){
-  let code = document.getElementById('codeSuivi').value;
-  if(!code){ alert('Tape ton code colis stp, Ex : COLIS-2026-001'); return; }
-  document.getElementById('texteSuivi').innerText = '✅ Colis ' + code + ' : En route Dakar -> Kaolack. Ton livreur est sur la route.';
-  document.getElementById('blocCarte').style.display = 'block';
-}
+ 
 </script>
 </body>
 </html>
