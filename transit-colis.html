@@ -229,5 +229,50 @@ function payerCentrale(){
 
 afficher();
 </script>
+<!-- CODE SECRET ANTI-FAUX LIVREUR -->
+<div style="text-align:center;background:white;color:black;margin:15px;padding:15px;border-radius:15px;">
+<p><b>🔐 Code secret du colis</b></p>
+
+<p>1. Client : clique pour créer ton code secret</p>
+<button onclick="creerCode()" style="background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;">Créer mon code secret</button>
+<p id="monCode" style="font-size:22px;font-weight:bold;color:#2563eb;"></p>
+<p style="font-size:13px;">Ne donne ce code qu'au vrai chauffeur quand il est devant toi.</p>
+
+<hr>
+
+<p>2. Chauffeur : tape le code que le client t'a donné</p>
+<input id="codeTape" placeholder="Ex : 4821" style="padding:10px;border-radius:10px;border:1px solid #ccc;width:60%;text-align:center;font-size:18px;">
+<br><br>
+<button onclick="verifierCode()" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;">Vérifier le code</button>
+<p id="resultatCode" style="font-weight:bold;margin-top:10px;"></p>
+</div>
+
+<script>
+function creerCode(){
+  let code = Math.floor(1000 + Math.random() * 9000);
+  localStorage.setItem('codeColis', code);
+  document.getElementById('monCode').innerText = 'Ton code secret : ' + code;
+  document.getElementById('resultatCode').innerText = '';
+}
+
+function verifierCode(){
+  let vraiCode = localStorage.getItem('codeColis');
+  let tape = document.getElementById('codeTape').value;
+
+  if(!vraiCode){
+    document.getElementById('resultatCode').innerText = '⛔ Pas de code créé. Le client doit d’abord créer son code.';
+    document.getElementById('resultatCode').style.color = 'red';
+    return;
+  }
+
+  if(tape == vraiCode){
+    document.getElementById('resultatCode').innerText = '✅ Code correct ! Tu peux donner le colis.';
+    document.getElementById('resultatCode').style.color = 'green';
+  } else {
+    document.getElementById('resultatCode').innerText = '❌ Mauvais code ! Ne donne PAS le colis. C’est peut-être un faux livreur.';
+    document.getElementById('resultatCode').style.color = 'red';
+  }
+}
+</script>
 </body>
 </html>
