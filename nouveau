@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRANSIT - Dakar Colis</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#fdf2f8; padding-bottom:80px; }
+.header { background:linear-gradient(135deg,#ec4899,#a855f7); color:white; padding:18px; border-radius:0 0 25px 25px; text-align:center; position:sticky; top:0; z-index:10; }
+.header h1 { font-size:22px; } .header p { font-size:12px; opacity:.9; }
+.page { display:none; padding:10px; } .page.active { display:block; }
+.card { background:white; margin:12px 0; padding:16px; border-radius:20px; box-shadow:0 4px 15px rgba(0,0,0,.08); }
+.card h2 { color:#831843; font-size:17px; text-align:center; margin-bottom:8px; }
+.card h3 { color:#831843; font-size:15px; margin-bottom:8px; }
+label { font-size:13px; font-weight:bold; color:#831843; display:block; margin-top:10px; }
+input, select { width:100%; padding:12px; margin:5px 0; border:1px solid #f0abfc; border-radius:12px; background:#fff7fb; font-size:15px; }
+.btn { display:block; width:100%; padding:14px; border:none; border-radius:15px; font-size:15px; font-weight:bold; margin:8px 0; text-align:center; text-decoration:none; cursor:pointer; }
+.btn-rose { background:linear-gradient(135deg,#ec4899,#a855f7); color:white; }
+.btn-blanc { background:white; color:#a855f7; border:2px solid #f0abfc; }
+.btn-vert { background:#25D366; color:white; }
+.btn-orange { background:#f59e0b; color:white; }
+.tarif { display:flex; justify-content:space-between; background:#fdf2f8; padding:12px; border-radius:12px; margin:6px 0; font-weight:bold; }
+.prix { background:#fdf2f8; padding:14px; border-radius:15px; text-align:center; font-weight:bold; color:#831843; margin:10px 0; }
+.nav { position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:8px 0; border-top:1px solid #f0abfc; }
+.nav button { background:none; border:none; font-size:11px; font-weight:bold; color:#9d174d; } .nav button b { font-size:20px; display:block; }
+.nav button.active { color:#ec4899; }
+.small { font-size:12px; color:#888; text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="header"><h1>💖 TRANSIT</h1><p>DAKAR COLIS - WhatsApp Centrale : 77 471 30 94</p></div>
+
+<!-- PAGE ACCUEIL -->
+<div id="page-accueil" class="page active">
+<div class="card" style="text-align:center;"><h2>Où envoyer ton colis aujourd'hui ?</h2><p style="font-size:13px;color:#666;">Rapide, sécurisé, avec code secret anti-faux livreur</p>
+<button class="btn btn-rose" onclick="aller('envoyer')">📦 Envoyer un colis</button>
+<button class="btn btn-blanc" onclick="aller('livreur')">🛵 Devenir Chauffeur / Livreur</button>
+<button class="btn btn-blanc" onclick="aller('suivre')">🔍 Suivre mon colis</button></div>
+<div class="card"><h3>💰 Nos Tarifs</h3><div class="tarif"><span>🛵 Moto</span><span>500 F / livraison</span></div><div class="tarif"><span>🚗 Voiture</span><span>1 000 F / livraison</span></div><p class="small">Paiement : Orange Money / Wave - Admin Par Djeneba</p></div>
+</div>
+
+<!-- PAGE ENVOYER -->
+<div id="page-envoyer" class="page">
+<div class="card"><h2>📦 Envoyer un colis</h2>
+<label>Ville de départ</label><select id="depart"><option>Dakar</option><option>Pikine</option><option>Yeumbeul</option><option>Guédiawaye</option><option>Rufisque</option><option>Bargny</option><option>Thiès</option><option>Mbour</option><option>Kaolack</option><option>Saint-Louis</option><option>Ziguinchor</option></select>
+<label>Ville d'arrivée</label><select id="arrivee"><option>Kaolack</option><option>Dakar</option><option>Pikine</option><option>Yeumbeul</option><option>Guédiawaye</option><option>Rufisque</option><option>Bargny</option><option>Thiès</option><option>Mbour</option><option>Saint-Louis</option><option>Ziguinchor</option></select>
+<label>Poids (kg)</label><input id="poids" type="number" value="10" oninput="calculerPrix()">
+<label>Ton nom</label><input id="nom" placeholder="Ex : Djeneba">
+<label>Ton numéro</label><input id="numero" placeholder="Ex : 77 471 30 94">
+<div class="prix" id="affichagePrix">Prix estimé : 0 F</div>
+<button class="btn btn-rose" onclick="envoyerColis()">Envoyer mon colis →</button>
+<div style="display:flex;gap:10px;"><button class="btn btn-blanc" style="flex:1;" onclick="voirCarte()">🗺️ Voir sur la carte</button><button class="btn btn-blanc" style="flex:1;" onclick="maPosition()">📍 Ma position</button></div>
+<p class="small" id="textePosition"></p></div>
+</div>
+
+<!-- PAGE SUIVRE + CODE SECRET -->
+<div id="page-suivre" class="page">
+<div class="card"><h2>🔍 Suivre mon colis</h2><input id="codeSuivi" placeholder="Ex : COLIS-2026-001"><button class="btn btn-rose" onclick="alert('Suivi : Ton colis est en cours. Contacte la centrale sur WhatsApp pour plus de détails.')">Suivre</button></div>
+<div class="card"><h2>🔐 Code secret du colis</h2><p class="small">Ne donne ce code qu'au vrai chauffeur devant toi.</p>
+<button class="btn btn-rose" onclick="creerCodeWA()">Créer mon code secret</button>
+<p id="monCodeWA" style="text-align:center;font-size:22px;font-weight:bold;color:#ec4899;"></p>
+<a id="btnWA" href="#" target="_blank" class="btn btn-vert" style="display:none;">📱 Envoyer le code sur WhatsApp</a>
+<hr><br><label>Chauffeur : tape le code</label><input id="codeTapeWA" placeholder="Ex : 4821"><button class="btn btn-orange" onclick="verifierCodeWA()">Vérifier le code</button><p id="resultatCodeWA" style="text-align:center;font-weight:bold;"></p></div>
+</div>
+
+<!-- PAGE LIVREUR -->
+<div id="page-livreur" class="page">
+<div class="card"><h2>🛵 Devenir Livreur Colis</h2>
+<label>Nom complet</label><input id="livNom" placeholder="Ton nom complet">
+<label>Téléphone</label><input id="livTel" placeholder="77 xxx xx xx">
+<label>Plaque véhicule</label><input id="livPlaque" placeholder="Ex : DK-1234-AB">
+<label>Tu conduis quoi ?</label><select id="livVehicule"><option value="moto">Moto</option><option value="voiture">Voiture</option></select>
+<label>Quartier</label><input id="livQuartier" placeholder="Ex : Yeumbeul">
+<label>Numéro CNI</label><input id="livCNI" placeholder="N° CNI">
+<label>Numéro Permis</label><input id="livPermis" placeholder="N° Permis">
+<label>Code secret PIN</label><input id="livPin" placeholder="Choisis un code PIN">
+<label>Trajet habituel</label><input id="livTrajet" placeholder="Ex : Dakar - Kaolack">
+<label>Disponibilité</label><select id="livDispo"><option>Libre</option><option>Occupé</option></select>
+<label>Photo / Document</label><input type="file">
+<button class="btn btn-rose" onclick="inscrireLivreur()">S'inscrire et obtenir LIV-xxx</button>
+<p id="texteLivreur" style="text-align:center;font-weight:bold;color:green;"></p>
+<button class="btn btn-blanc" onclick="alert('Connexion Livreur : entre ton numéro + ton PIN')">Connexion Livreur</button></div>
+</div>
+
+<!-- PAGE CHAUFFEUR + ADMIN -->
+<div id="page-chauffeur" class="page">
+<div class="card"><h2>🛵🚗 Espace Chauffeur</h2>
+<label>Tu conduis quoi ?</label><select id="vehicule" onchange="changerVehicule()"><option value="moto">Moto - 500 F / livraison</option><option value="voiture">Voiture - 1000 F / livraison</option></select>
+<p id="texteCompteur" style="text-align:center;font-weight:bold;margin:10px 0;">Livraisons faites : 0 / 3</p>
+<p id="texteAPayer" style="text-align:center;font-weight:bold;">À payer à la centrale : 0 F</p>
+<button class="btn btn-rose" onclick="faireLivraison()">✅ Livraison terminée</button>
+<button id="btnPayer" class="btn btn-orange" style="display:none;" onclick="payerCentrale()">💰 Payer la centrale</button>
+<p id="texteBloque" style="color:red;font-weight:bold;text-align:center;"></p></div>
+<div class="card"><h3>👑 Admin - Par Djeneba</h3><p class="small">Historique des livraisons + Paiement Orange Money / Wave</p><a href="https://wa.me/221774713094" class="btn btn-vert">WhatsApp Centrale : 77 471 30 94</a></div>
+</div>
+
+<!-- BARRE BAS COMME YANGO -->
+<div class="nav">
+<button onclick="aller('accueil')" id="btn-accueil" class="active"><b>🏠</b>Accueil</button>
+<button onclick="aller('envoyer')" id="btn-envoyer"><b>📦</b>Envoyer</button>
+<button onclick="aller('suivre')" id="btn-suivre"><b>🔍</b>Suivre</button>
+<button onclick="aller('livreur')" id="btn-livreur"><b>🛵</b>Livreur</button>
+<button onclick="aller('chauffeur')" id="btn-chauffeur"><b>👤</b>Chauffeur</button>
+</div>
+
+<script>
+function aller(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+page).classList.add('active');
+  window.scrollTo(0,0);
+}
+function calculerPrix(){
+  let poids = parseInt(document.getElementById('poids').value) || 0;
+  let prix = poids * 500; if(prix < 1500) prix = 1500;
+  document.getElementById('affichagePrix').innerText = 'Prix estimé : ' + prix + ' F';
+}
+function envoyerColis(){
+  let depart=document.getElementById('depart').value, arrivee=document.getElementById('arrivee').value, poids=document.getElementById('poids').value, nom=document.getElementById('nom').value, numero=document.getElementById('numero').value;
+  if(!nom||!numero){ alert('Remplis ton nom et ton numéro stp'); return; }
+  let code=Math.floor(1000+Math.random()*9000); localStorage.setItem('codeColis',code);
+  let msg='Bonjour TRANSIT, je veux envoyer un colis. De '+depart+' vers '+arrivee+'. Poids : '+poids+' kg. Nom : '+nom+'. Numéro : '+numero+'. Mon code secret : '+code;
+  window.open('https://wa.me/221774713094?text='+encodeURIComponent(msg),'_blank');
+  alert('Ton code secret est : '+code);
+}
+function voirCarte(){ window.open('https://www.google.com/maps/search/Dakar','_blank'); }
+function maPosition(){ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ document.getElementById('textePosition').innerText='Ta position : '+p.coords.latitude+', '+p.coords.longitude; }); } }
+function creerCodeWA(){
+  let code=Math.floor(1000+Math.random()*9000); localStorage.setItem('codeColis',code);
+  document.getElementById('monCodeWA').innerText='Ton code secret : '+code;
+  let lien='https://wa.me/221774713094?text='+encodeURIComponent('Bonjour, mon code secret pour mon colis c’est : '+code);
+  let btn=document.getElementById('btnWA'); btn.href=lien; btn.style.display='block';
+}
+function verifierCodeWA(){
+  let vrai=localStorage.getItem('codeColis'), tape=document.getElementById('codeTapeWA').value, res=document.getElementById('resultatCodeWA');
+  if(!vrai){ res.innerText='⛔ Pas de code créé.'; res.style.color='red'; return; }
+  if(tape==vrai){ res.innerText='✅ Code correct ! Tu peux donner le colis.'; res.style.color='green'; }
+  else { res.innerText='❌ Mauvais code ! Ne donne PAS le colis.'; res.style.color='red'; }
+}
+function inscrireLivreur(){
+  let nom=document.getElementById('livNom').value;
+  if(!nom){ alert('Remplis ton nom stp'); return; }
+  let liv='LIV-'+Math.floor(100+Math.random()*900);
+  document.getElementById('texteLivreur').innerText='Bienvenue '+nom+' ! Ton code est : '+liv;
+  alert('Ton code livreur est : '+liv);
+}
+let nb=parseInt(localStorage.getItem('nbLivraisons'))||0;
+let vehicule=localStorage.getItem('vehicule')||'moto';
+document.getElementById('vehicule').value=vehicule;
+function montantParLivraison(){ return vehicule=='moto'?500:1000; }
+function afficher(){
+  document.getElementById('texteCompteur').innerText='Livraisons faites : '+nb+' / 3';
+  document.getElementById('texteAPayer').innerText='À payer à la centrale : '+(nb*montantParLivraison())+' F';
+  if(nb>=3){ document.getElementById('texteBloque').innerText='⛔ Tu as fait 3 livraisons. Paie la centrale pour continuer.'; document.getElementById('btnPayer').style.display='block'; }
+  else { document.getElementById('texteBloque').innerText=''; document.getElementById('btnPayer').style.display='none'; }
+}
+function changerVehicule(){ vehicule=document.getElementById('vehicule').value; localStorage.setItem('vehicule',vehicule); afficher(); }
+function faireLivraison(){ if(nb>=3){ alert('Tu dois d’abord payer la centrale !'); return; } nb++; localStorage.setItem('nbLivraisons',nb); afficher(); alert('Bravo ! Livraison '+nb+' / 3'); }
+function payerCentrale(){ window.open('https://wa.me/221774713094?text='+encodeURIComponent('Bonjour, je veux payer la centrale. J’ai fait 3 livraisons.'),'_blank'); alert('Après avoir payé, envoie la capture sur WhatsApp pour être débloqué.'); }
+calculerPrix(); afficher();
+</script>
+</body>
+</html>
