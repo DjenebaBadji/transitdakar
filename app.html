@@ -48,17 +48,17 @@ input, select { width:100%; padding:12px; margin:5px 0; border:1px solid #f0abfc
 </div>
 
 <div style="display:flex;gap:10px;padding:0 15px;text-align:center;">
-<div style="flex:1;background:#fff3f5;padding:15px;border-radius:15px;">🏠<br><b>Accueil</b><br><small>Voir les services</small></div>
-<div style="flex:1;background:#fff;padding:15px;border-radius:15px;" onclick="showPage('page-envoyer')">📦<br><b>Envoyer un colis</b><br><small>Créer un envoi</small></div>
-<div style="flex:1;background:#fff;padding:15px;border-radius:15px;" onclick="showPage('page-suivre')">🔍<br><b>Suivre mon colis</b><br><small>Voir l'état en direct</small></div>
+<div onclick="modeClient()"style="flex:1;background:#fff3f5;padding:15px;border-radius:15px;">🏠<br><b>Accueil</b><br><small>Voir les services</small></div>
+<div style="flex:1;background:#fff;padding:15px;border-radius:15px;" onclick="goPage('page-envoyer')">📦<br><b>Envoyer un colis</b><br><small>Créer un envoi</small></div>
+<div style="flex:1;background:#fff;padding:15px;border-radius:15px;" onclick="goPage('page-suivre')">🔍<br><b>Suivre mon colis</b><br><small>Voir l'état en direct</small></div>
 </div>
 
 <h3 style="padding:15px;">Nos services</h3>
 <div style="display:flex;gap:10px;padding:0 15px;text-align:center;">
-<div style="flex:1;">📦<br><small>Colis</small></div>
-<div style="flex:1;">📄<br><small>Documents</small></div>
-<div style="flex:1;">🛵<br><small>Courses</small></div>
-<div style="flex:1;">🛍️<br><small>Alimentation</small></div>
+<div onclick="goPage('page-envoyer')"style="flex:1;">📦<br><small>Colis</small></div>
+<div onclick="goPage('page-envoyer')"style="flex:1;">📄<br><small>Documents</small></div>
+<div onclick="goPage('page-envoyer')"style="flex:1;">🛵<br><small>Courses</small></div>
+<div onclick="goPage('page-envoyer')"style="flex:1;">🛍️<br><small>Alimentation</small></div>
 </div>
 
 <div style="display:flex;gap:10px;margin:15px;background:#fff;padding:12px;border-radius:15px;align-items:center;">
