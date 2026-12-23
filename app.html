@@ -256,15 +256,18 @@ document.getElementById('btnChauffeur').style.color='white';
 document.getElementById('btnClient').style.background='#eee';
 document.getElementById('btnClient').style.color='#333';
 }
- function goPage(id){
-document.getElementById('vueClient').style.display='none';
-document.getElementById('vueChauffeur').style.display='none';
+function goPage(id){
 var pages=document.querySelectorAll('.page');
 for(var i=0;i<pages.length;i++){pages[i].style.display='none';}
 var p=document.getElementById(id);
-if(p){p.style.display='block';p.scrollIntoView();}
+if(p){
+p.style.display='block';
+var parent=p.closest('#vueClient,#vueChauffeur');
+if(parent){parent.style.display='block';}
+p.scrollIntoView();
 }
-function accepterCourse(btn){
+}
+ function accepterCourse(btn){
 btn.innerText='✅ Course acceptée !';
 btn.style.background='#ff2d6a';
 alert('Course Plateau -> Almadies acceptée ! Va chercher le colis.');
