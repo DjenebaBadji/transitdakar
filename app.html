@@ -259,6 +259,8 @@ document.getElementById('btnClient').style.color='#333';
 function goPage(id){
 var pages=document.querySelectorAll('.page');
 for(var i=0;i<pages.length;i++){pages[i].style.display='none';}
+document.getElementById('vueClient').style.display='none';
+document.getElementById('vueChauffeur').style.display='none';
 var p=document.getElementById(id);
 if(p){
 p.style.display='block';
